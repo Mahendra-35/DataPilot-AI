@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clean Dataset | DataPilot AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F0F9FF;
+            color: #334155;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748B;
+            margin-top: 7px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #1E40AF;
+            font-weight: 600;
+            border: 1px solid #BFDBFE;
+            background: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+        }
+
+        .back-btn:hover {
+            background: #EFF6FF;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #DBEAFE;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.04);
+        }
+
+        .card h2 {
+            color: #172554;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .dataset-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #F8FAFC;
+            padding: 17px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .info-box span {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .info-box h3 {
+            color: #1E40AF;
+            margin-top: 8px;
+            font-size: 21px;
+            word-break: break-word;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .select-all-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1E40AF;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .select-all-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: #1E40AF;
+            cursor: pointer;
+        }
+
+        .small-btn {
+            border: 1px solid #BFDBFE;
+            background: #EFF6FF;
+            color: #1E40AF;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .small-btn:hover {
+            background: #DBEAFE;
+        }
+
+        .suggestion {
+            border: 1px solid #DBEAFE;
+            border-radius: 11px;
+            padding: 17px;
+            margin-bottom: 13px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .suggestion:hover {
+            border-color: #38BDF8;
+            background: #F8FCFF;
+        }
+
+        .suggestion input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: #1E40AF;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .suggestion-content {
+            flex: 1;
+        }
+
+        .suggestion-title {
+            color: #172554;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .suggestion-description {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1E40AF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 20px;
+            margin-top: 9px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748B;
+            background: #F8FAFC;
+            border-radius: 10px;
+        }
+
+        .empty-state h3 {
+            color: #166534;
+        }
+
+        .selection-info {
+            color: #64748B;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            background: #1E40AF;
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #1E3A8A;
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .cancel-btn:hover {
+            color: #1E40AF;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #38BDF8;
+            outline-offset: 3px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .dataset-info {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .toolbar {
+                align-items: flex-start;
+            }
+
+            .toolbar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .primary-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>Dataset Cleaning</h1>
+
+                <p class="subtitle">
+                    Review data quality issues and select cleaning actions.
+                </p>
+            </div>
+
+            <a href="{% url 'dataset_preview' dataset.id %}" class="back-btn">
+                ← Back to Dataset
+            </a>
+
+        </div>
+
+
+        <!-- Dataset Information -->
+
+        <div class="card">
+
+            <h2>Dataset Information</h2>
+
+            <div class="dataset-info">
+
+                <div class="info-box">
+                    <span>Dataset Name</span>
+                    <h3>{{ dataset.name }}</h3>
+                </div>
+
+                <div class="info-box">
+                    <span>Total Rows</span>
+                    <h3>{{ row_count }}</h3>
+                </div>
+
+                <div class="info-box">
+                    <span>Total Columns</span>
+                    <h3>{{ column_count }}</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cleaning Suggestions -->
+
+        <div class="card">
+
+            <div class="toolbar">
+
+                <h2>Detected Cleaning Suggestions</h2>
+
+                <div class="toolbar-actions">
+
+                    <label class="select-all-label">
+
+                        <input
+                            type="checkbox"
+                            id="selectAll"
+                        >
+
+                        Select All
+
+                    </label>
+
+                    <button
+                        type="button"
+                        class="small-btn"
+                        id="clearAll"
+                    >
+                        Clear All
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            {% if cleaning_suggestions %}
+
+                <form
+                    method="POST"
+                    id="cleaningForm"
+                    action="{% url 'dataset_clean' dataset.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    {% for suggestion in cleaning_suggestions %}
+
+                        <label class="suggestion">
+
+                            <input
+                                type="checkbox"
+                                name="selected_actions"
+                                value="{{ suggestion.type }}"
+                                class="cleaning-checkbox"
+                            >
+
+                            <div class="suggestion-content">
+
+                                <div class="suggestion-title">
+                                    {{ suggestion.title|default:suggestion.type }}
+                                </div>
+
+                                <div class="suggestion-description">
+                                    {{ suggestion.description }}
+                                </div>
+
+                                <span class="badge">
+                                    {{ suggestion.type }}
+                                </span>
+
+                            </div>
+
+                        </label>
+
+                    {% endfor %}
+
+
+                    <!-- Selection Information -->
+
+                    <div class="selection-info">
+
+                        <span id="selectedCount">0</span>
+                        cleaning actions selected.
+
+                    </div>
+
+
+                    <!-- Footer Buttons -->
+
+                    <div class="footer" style="margin-top: 25px;">
+
+                        <a
+                            href="{% url 'dataset_list' %}"
+                            class="cancel-btn"
+                        >
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                            id="continueBtn"
+                            disabled
+                        >
+                            Continue to Cleaning Preview →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <!-- Empty State -->
+
+                <div class="empty-state">
+
+                    <h3>Excellent! No Cleaning Suggestions</h3>
+
+                    <p style="margin-top: 10px;">
+                        No detectable cleaning issues were found in this dataset.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const checkboxes = document.querySelectorAll(
+            '.cleaning-checkbox'
+        );
+
+        const selectAllBtn = document.getElementById('selectAll');
+
+        const clearAllBtn = document.getElementById('clearAll');
+
+        const selectedCount = document.getElementById('selectedCount');
+
+        const continueBtn = document.getElementById('continueBtn');
+
+
+        // Update checkbox selection information
+
+        function updateSelection() {
+
+            const selected = document.querySelectorAll(
+                '.cleaning-checkbox:checked'
+            ).length;
+
+            const total = checkboxes.length;
+
+
+            if (selectedCount) {
+                selectedCount.textContent = selected;
+            }
+
+
+            if (continueBtn) {
+                continueBtn.disabled = selected === 0;
+            }
+
+
+            if (selectAllBtn) {
+
+                selectAllBtn.checked = (
+                    total > 0 && selected === total
+                );
+
+                selectAllBtn.indeterminate = (
+                    selected > 0 && selected < total
+                );
+
+            }
+
+        }
+
+
+        // Select All
+
+        if (selectAllBtn) {
+
+            selectAllBtn.addEventListener('change', function() {
+
+                checkboxes.forEach(function(checkbox) {
+
+                    checkbox.checked = selectAllBtn.checked;
+
+                });
+
+                updateSelection();
+
+            });
+
+        }
+
+
+        // Clear All
+
+        if (clearAllBtn) {
+
+            clearAllBtn.addEventListener('click', function() {
+
+                checkboxes.forEach(function(checkbox) {
+
+                    checkbox.checked = false;
+
+                });
+
+                updateSelection();
+
+            });
+
+        }
+
+
+        // Individual checkbox changes
+
+        checkboxes.forEach(function(checkbox) {
+
+            checkbox.addEventListener('change', updateSelection);
+
+        });
+
+
+        // Initial update
+
+        updateSelection();
+
+    </script>
+
+</body>
+
+</html>

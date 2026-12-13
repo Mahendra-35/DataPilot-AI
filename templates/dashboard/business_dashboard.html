@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Hub | DataPilot AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F0F9FF;
+            color: #172554;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #FFFFFF;
+            border-right: 1px solid #DBEAFE;
+            padding: 28px 20px;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1E40AF;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #0EA5E9;
+        }
+
+        .nav-title {
+            color: #64748B;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 255px;
+            padding: 30px 40px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main.expanded {
+            margin-left: 0;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+        }
+
+        /* SIDEBAR TOGGLE BUTTON */
+
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            background: #1E40AF;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 9px;
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle:hover {
+            background: #1E3A8A;
+            transform: scale(1.04);
+        }
+
+        .menu-toggle:focus-visible {
+            outline: 3px solid #0EA5E9;
+            outline-offset: 3px;
+        }
+
+        .user-info {
+            background: white;
+            border: 1px solid #DBEAFE;
+            border-radius: 10px;
+            padding: 11px 17px;
+            color: #1E40AF;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #1E40AF, #2563EB, #0EA5E9);
+            padding: 38px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+            animation: slideUp 0.7s ease;
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #DBEAFE;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            font-size: 19px;
+            margin: 30px 0 18px;
+        }
+
+        /* OVERVIEW CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            border: 1px solid #DBEAFE;
+            transition: 0.3s;
+            animation: slideUp 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30, 64, 175, 0.08);
+        }
+
+        .card-label {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .card-value {
+            font-size: 27px;
+            font-weight: 750;
+            color: #1E40AF;
+        }
+
+        .card-note {
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .panel p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h4 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        /* PRIMARY BUTTON */
+
+        .primary-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 23px;
+            background: #1E40AF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .primary-btn:hover {
+            background: #1E3A8A;
+            transform: translateY(-2px);
+        }
+
+        /* ANIMATION */
+
+        @keyframes slideUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* TABLET */
+
+        @media(max-width: 1100px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+
+            .sidebar {
+                position: fixed;
+                width: 255px;
+                height: 100vh;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .main.expanded {
+                margin-left: 0;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar-left {
+                width: 100%;
+            }
+
+            .topbar h2 {
+                font-size: 21px;
+            }
+
+        }
+
+        @media(max-width: 450px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .topbar-left {
+                gap: 12px;
+            }
+
+            .user-info {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            DataPilot <span>AI</span>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="{% url 'business_dashboard' %}" class="nav-item active">
+            ▦ Dashboard
+        </a>
+
+        <a href="{% url 'dataset_list' %}" class="nav-item">
+            ▤ My Datasets
+        </a>
+
+        <a href="{% url 'dataset_upload' %}" class="nav-item">
+            ⇧ Upload Data
+        </a>
+
+        <a href="#" class="nav-item">
+            ▥ Analytics
+        </a>
+
+        <a href="#" class="nav-item">
+            ◈ Predictions
+        </a>
+
+        <a href="#" class="nav-item">
+            ✧ Mahi AI
+        </a>
+
+
+        <div class="nav-title">MANAGEMENT</div>
+
+        <a href="#" class="nav-item">
+            ▣ My Business
+        </a>
+
+        <a href="#" class="nav-item">
+            ⚙ Settings
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="mainContent">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Hide sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="true"
+                    title="Hide / Show Main Menu">
+
+                    ☰
+
+                </button>
+
+                <h2>Business Dashboard</h2>
+
+            </div>
+
+
+            <div style="display:flex; align-items:center; gap:15px;">
+
+                <div class="user-info">
+                    Welcome, {{ request.user.username }}
+                </div>
+
+                <form method="POST" action="{% url 'logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="primary-btn" style="margin-top:0;">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            {% if business %}
+
+                <h1>Welcome to {{ business.name }}!</h1>
+
+                <p>
+                    Your intelligent business analytics workspace.
+                    Upload your business data, discover meaningful insights
+                    and make smarter decisions with DataPilot AI.
+                </p>
+
+                <p style="margin-top:12px;">
+
+                    Industry: {{ business.get_industry_display }}
+
+                    |
+
+                    Status: {{ business.get_status_display }}
+
+                </p>
+
+            {% else %}
+
+                <h1>Welcome to Business Hub!</h1>
+
+                <p>
+                    Your intelligent business analytics workspace.
+                    Upload your business data, discover meaningful insights
+                    and make smarter decisions with DataPilot AI.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- BUSINESS OVERVIEW -->
+
+        <h3 class="section-title">
+            Business Overview
+        </h3>
+
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-label">
+                    Total Datasets
+                </div>
+
+                <div class="card-value">
+                    --
+                </div>
+
+                <div class="card-note">
+                    No data available yet
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    Total Records
+                </div>
+
+                <div class="card-value">
+                    --
+                </div>
+
+                <div class="card-note">
+                    Awaiting data upload
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    Analytics Reports
+                </div>
+
+                <div class="card-value">
+                    --
+                </div>
+
+                <div class="card-note">
+                    Not generated yet
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    AI Predictions
+                </div>
+
+                <div class="card-value">
+                    --
+                </div>
+
+                <div class="card-note">
+                    Not available yet
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GET STARTED -->
+
+        <h3 class="section-title">
+            Get Started
+        </h3>
+
+
+        <section class="content-grid">
+
+
+            <!-- DATASET UPLOAD PANEL -->
+
+            <div class="panel">
+
+                <h3>
+                    Start Analyzing Your Business Data
+                </h3>
+
+                <p>
+                    Import your CSV or Excel files to begin your
+                    business intelligence journey.
+                </p>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📊
+                    </div>
+
+                    <h4>
+                        No datasets uploaded yet
+                    </h4>
+
+                    <p>
+                        Your analytics journey starts with your first dataset.
+                    </p>
+
+                    <a href="{% url 'dataset_upload' %}" class="primary-btn">
+
+                        Upload Your First Dataset
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAHI AI PANEL -->
+
+            <div class="panel">
+
+                <h3>
+                    Mahi AI Assistant
+                </h3>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ✧
+                    </div>
+
+                    <h4>
+                        Your AI Business Assistant
+                    </h4>
+
+                    <p>
+                        Ask questions about sales, customers,
+                        products and business performance.
+                    </p>
+
+                    <button class="primary-btn" type="button">
+                        Explore Mahi AI
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- SIDEBAR TOGGLE JAVASCRIPT -->
+
+    <script>
+
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const menuToggle = document.getElementById('menuToggle');
+
+        const STORAGE_KEY = 'datapilotSidebarHidden';
+
+        function updateSidebar(hidden) {
+
+            sidebar.classList.toggle('hidden', hidden);
+
+            mainContent.classList.toggle('expanded', hidden);
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                String(!hidden)
+            );
+
+            menuToggle.setAttribute(
+                'aria-label',
+                hidden ? 'Show sidebar' : 'Hide sidebar'
+            );
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                String(hidden)
+            );
+
+        }
+
+
+        // Restore previously saved sidebar state
+
+        const savedState = localStorage.getItem(STORAGE_KEY);
+
+        if (savedState === 'true') {
+
+            updateSidebar(true);
+
+        }
+
+
+        // Toggle sidebar on button click
+
+        menuToggle.addEventListener('click', function () {
+
+            const isHidden = sidebar.classList.contains('hidden');
+
+            updateSidebar(!isHidden);
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

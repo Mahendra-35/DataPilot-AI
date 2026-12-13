@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DataPilot AI{% endblock %}</title>
+
+    <!-- Apply saved theme before page rendering -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("datapilotTheme");
+                const theme = savedTheme === "dark" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+
+    <style>
+        /* =========================================
+           GLOBAL RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            color-scheme: light;
+
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --teal: #0D9488;
+
+            --background: #F1F5F9;
+            --sidebar-bg: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --topbar-bg: rgba(255,255,255,0.94);
+
+            --text: #172033;
+            --text-secondary: #475569;
+            --muted: #64748B;
+
+            --border: #E2E8F0;
+            --hover-bg: #EFF6FF;
+            --active-bg: #EAF2FF;
+
+            --input-bg: #FFFFFF;
+            --shadow: 0 4px 20px rgba(15,23,42,0.05);
+            --overlay: rgba(15,23,42,0.50);
+
+            --transition: 0.28s ease;
+        }
+
+        /* =========================================
+           DARK THEME
+        ========================================= */
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+
+            --primary: #60A5FA;
+            --primary-hover: #93C5FD;
+            --teal: #2DD4BF;
+
+            --background: #0B1120;
+            --sidebar-bg: #111827;
+            --card-bg: #172033;
+            --topbar-bg: rgba(17,24,39,0.96);
+
+            --text: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --muted: #94A3B8;
+
+            --border: #293548;
+            --hover-bg: #1E293B;
+            --active-bg: #1E3A5F;
+
+            --input-bg: #111827;
+            --shadow: 0 4px 20px rgba(0,0,0,0.20);
+            --overlay: rgba(0,0,0,0.68);
+        }
+
+        /* =========================================
+           GLOBAL BODY
+        ========================================= */
+
+        html {
+            min-height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            transition:
+                background var(--transition),
+                color var(--transition);
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =========================================
+           GLOBAL THEME SUPPORT
+        ========================================= */
+
+        input,
+        select,
+        textarea {
+            background: var(--input-bg);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--muted);
+        }
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+            width: 265px;
+            height: 100vh;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            padding: 23px 17px;
+
+            display: flex;
+            flex-direction: column;
+
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+
+            z-index: 1000;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+
+            transform: translateX(0);
+
+            transition:
+                transform var(--transition),
+                background var(--transition);
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .logo {
+            padding: 5px 8px 25px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            text-decoration: none;
+            color: var(--text);
+
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            color: #FFFFFF;
+            font-size: 21px;
+
+            background: linear-gradient(135deg, #2563EB, #0D9488);
+            box-shadow: 0 5px 12px rgba(37,99,235,0.22);
+        }
+
+        .logo-name span {
+            color: var(--primary);
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .menu-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--muted);
+
+            margin: 21px 12px 10px;
+
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 12px 13px;
+            margin-bottom: 5px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+            color: var(--text-secondary);
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon {
+            width: 21px;
+            height: 21px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .nav-icon svg {
+            width: 19px;
+            height: 19px;
+
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sidebar nav a:hover {
+            background: var(--hover-bg);
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .sidebar nav a.active {
+            background: var(--active-bg);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* =========================================
+           SIDEBAR FOOTER
+        ========================================= */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-radius: 12px;
+
+            background: var(--hover-bg);
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            font-size: 12px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .sidebar-footer p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main {
+            margin-left: 265px;
+            min-height: 100vh;
+            min-width: 0;
+
+            transition: margin-left var(--transition);
+        }
+
+        .main.expanded {
+            margin-left: 0;
+        }
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+            height: 74px;
+            padding: 0 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 500;
+
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--border);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .topbar h3 {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .menu-toggle,
+        .theme-toggle {
+            width: 41px;
+            height: 41px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--border);
+            border-radius: 11px;
+
+            background: var(--card-bg);
+            color: var(--text-secondary);
+
+            cursor: pointer;
+            flex-shrink: 0;
+
+            transition: all 0.2s ease;
+        }
+
+        .menu-toggle svg,
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .menu-toggle:hover,
+        .theme-toggle:hover {
+            color: var(--primary);
+            background: var(--hover-bg);
+            border-color: var(--primary);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* =========================================
+           PAGE CONTENT
+        ========================================= */
+
+        .page-content {
+            padding: 28px;
+            min-height: calc(100vh - 74px);
+            min-width: 0;
+        }
+
+        /* =========================================
+           MOBILE OVERLAY
+        ========================================= */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: var(--overlay);
+            z-index: 900;
+
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .sidebar-overlay.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        /* =========================================
+           ACCESSIBILITY
+        ========================================= */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 275px;
+                max-width: 85vw;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-visible {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0 !important;
+            }
+
+            .topbar {
+                height: 65px;
+                padding: 0 15px;
+            }
+
+            .topbar h3 {
+                font-size: 14px;
+            }
+
+            .page-content {
+                padding: 17px;
+                min-height: calc(100vh - 65px);
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .topbar {
+                padding: 0 12px;
+            }
+
+            .topbar-left {
+                gap: 10px;
+            }
+
+            .topbar-right {
+                gap: 7px;
+            }
+
+            .page-content {
+                padding: 13px;
+            }
+
+            .theme-toggle,
+            .menu-toggle {
+                width: 37px;
+                height: 37px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <a href="/" title="Go to DataPilot AI Home">
+                <span class="logo-icon">✦</span>
+                <span class="logo-name">DataPilot <span>AI</span></span>
+            </a>
+        </div>
+
+        {% url 'business_hub' as business_hub_url %}
+        {% url 'mahi_ai:chat' as mahi_chat_url %}
+
+        <nav>
+
+            <div class="menu-title">Workspace</div>
+
+            <a href="/">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/datasets/my-datasets/">
+                <span class="nav-icon">▤</span>
+                My Datasets
+            </a>
+
+            {% if business_hub_url %}
+            <a href="{{ business_hub_url }}">
+                <span class="nav-icon">▦</span>
+                Business Hub
+            </a>
+            {% endif %}
+
+            <div class="menu-title">Intelligence</div>
+
+            {% if mahi_chat_url %}
+            <a href="{{ mahi_chat_url }}">
+                <span class="nav-icon">✧</span>
+                Mahi AI
+            </a>
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-footer">
+                <strong>DataPilot AI</strong>
+                <p>Turn your business data into meaningful insights.</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="true">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+
+                </button>
+
+                <h3>
+                    {% block page_heading %}
+                    DataPilot AI
+                    {% endblock %}
+                </h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    title="Toggle Dark/Light Mode">
+
+                    <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* =========================================
+           ELEMENTS
+        ========================================= */
+
+        const sidebar = document.getElementById("sidebar");
+        const main = document.getElementById("main");
+
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        const mobileBreakpoint = 768;
+
+        function isMobile() {
+            return window.innerWidth <= mobileBreakpoint;
+        }
+
+        /* =========================================
+           SIDEBAR FUNCTIONS
+        ========================================= */
+
+        function openMobileSidebar() {
+            sidebar.classList.add("mobile-visible");
+            sidebarOverlay.classList.add("visible");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.remove("mobile-visible");
+            sidebarOverlay.classList.remove("visible");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleDesktopSidebar() {
+
+            sidebar.classList.toggle("hidden");
+
+            const isHidden = sidebar.classList.contains("hidden");
+
+            main.classList.toggle("expanded", isHidden);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(!isHidden)
+            );
+        }
+
+        menuToggle.addEventListener("click", function () {
+
+            if (isMobile()) {
+
+                if (sidebar.classList.contains("mobile-visible")) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
+
+            } else {
+
+                toggleDesktopSidebar();
+
+            }
+
+        });
+
+        sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+        /* Close sidebar using Escape key */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Escape" &&
+                sidebar.classList.contains("mobile-visible")
+            ) {
+                closeMobileSidebar();
+                menuToggle.focus();
+            }
+
+        });
+
+        /* Handle screen resizing */
+
+        let previousMobileState = isMobile();
+
+        window.addEventListener("resize", function () {
+
+            const currentMobileState = isMobile();
+
+            if (currentMobileState !== previousMobileState) {
+
+                sidebar.classList.remove("mobile-visible");
+                sidebarOverlay.classList.remove("visible");
+
+                sidebar.classList.remove("hidden");
+                main.classList.remove("expanded");
+
+                menuToggle.setAttribute("aria-expanded", "true");
+
+                previousMobileState = currentMobileState;
+            }
+
+        });
+
+        /* Close mobile sidebar after navigation */
+
+        sidebar.querySelectorAll("nav a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                if (isMobile()) {
+                    closeMobileSidebar();
+                }
+
+            });
+
+        });
+
+        /* =========================================
+           THEME FUNCTIONS
+        ========================================= */
+
+        const sunIcon = `
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
+            M17.65 17.65l1.42 1.42M2 12h2M20 12h2
+            M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        `;
+
+        const moonIcon = `
+            <path d="M21 12.79A9 9 0 1 1 11.21 3
+            7 7 0 0 0 21 12.79z"></path>
+        `;
+
+        function updateThemeIcon(theme) {
+
+            if (theme === "dark") {
+
+                themeIcon.innerHTML = sunIcon;
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to light mode"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "Switch to Light Mode"
+                );
+
+            } else {
+
+                themeIcon.innerHTML = moonIcon;
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to dark mode"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "Switch to Dark Mode"
+                );
+
+            }
+
+        }
+
+        function applyTheme(theme) {
+
+            const validTheme = theme === "dark" ? "dark" : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                validTheme
+            );
+
+            try {
+                localStorage.setItem("datapilotTheme", validTheme);
+            } catch (error) {
+                console.warn("Theme preference could not be saved.");
+            }
+
+            updateThemeIcon(validTheme);
+
+        }
+
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+
+        });
+
+        /* Initialize saved theme */
+
+        updateThemeIcon(
+            document.documentElement.getAttribute("data-theme") || "light"
+        );
+
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

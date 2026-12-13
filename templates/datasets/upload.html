@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Dataset | DataPilot AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #F0F9FF;
+            color: #172554;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: #1E40AF;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #0EA5E9;
+        }
+
+        .header p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .upload-card {
+            background: #FFFFFF;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(30, 64, 175, 0.10);
+            border: 1px solid #DBEAFE;
+        }
+
+        .card-title {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .business-info {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .business-info p {
+            font-size: 14px;
+            margin: 5px 0;
+            color: #1E3A8A;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 9px;
+            color: #172554;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 9px;
+            background: #F8FAFC;
+            color: #172554;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #1E40AF;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.10);
+        }
+
+        /* Drag and Drop Area */
+
+        .drop-zone {
+            border: 2px dashed #93C5FD;
+            border-radius: 13px;
+            padding: 32px 20px;
+            text-align: center;
+            background: #F8FAFC;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.drag-over {
+            border-color: #1E40AF;
+            background: #EFF6FF;
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .drop-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1E3A8A;
+            margin-bottom: 8px;
+        }
+
+        .drop-description {
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 14px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            padding: 9px 20px;
+            background: #1E40AF;
+            color: white;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .browse-btn:hover {
+            background: #1E3A8A;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Selected File Details */
+
+        .selected-file {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 14px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
+        }
+
+        .file-icon {
+            font-size: 30px;
+        }
+
+        .file-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1E3A8A;
+            overflow-wrap: anywhere;
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 4px;
+        }
+
+        .file-status {
+            font-size: 12px;
+            font-weight: 600;
+            color: #15803D;
+            margin-top: 4px;
+        }
+
+        .remove-file {
+            border: none;
+            background: #FEE2E2;
+            color: #B91C1C;
+            border-radius: 7px;
+            padding: 8px 11px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .remove-file:hover {
+            background: #FECACA;
+        }
+
+        .error-message {
+            color: #B91C1C;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .error {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: #B91C1C;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #1E40AF;
+            color: #FFFFFF;
+            border: none;
+        }
+
+        .primary-btn:hover {
+            background: #1E3A8A;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: #FFFFFF;
+            color: #1E40AF;
+            border: 1px solid #BFDBFE;
+        }
+
+        .secondary-btn:hover {
+            background: #EFF6FF;
+        }
+
+        .note {
+            margin-top: 22px;
+            padding: 13px;
+            background: #F0F9FF;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 500px) {
+            .upload-card {
+                padding: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .card-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="logo">
+            DataPilot <span>AI</span>
+        </div>
+
+        <p>Transforming Business Data into Intelligent Decisions</p>
+
+    </div>
+
+
+    <div class="upload-card">
+
+        <h1 class="card-title">
+            Upload Your Dataset
+        </h1>
+
+        <p class="card-description">
+            Upload your business data in CSV or Excel format.
+            DataPilot AI will help you transform your data into
+            meaningful business insights.
+        </p>
+
+
+        {% if messages %}
+        <div class="messages">
+
+            {% for message in messages %}
+            <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+
+        {% if business %}
+        <div class="business-info">
+
+            <p>
+                <strong>Business:</strong>
+                {{ business.name }}
+            </p>
+
+            <p>
+                <strong>Industry:</strong>
+                {{ business.get_industry_display }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ business.get_status_display }}
+            </p>
+
+        </div>
+        {% endif %}
+
+
+        <form method="POST"
+              action="{% url 'dataset_upload' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label for="id_name">
+                    Dataset Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    id="id_name"
+                    class="form-control"
+                    placeholder="Enter dataset name"
+                    value="{{ form.name.value|default:'' }}"
+                    required
+                >
+
+                {% if form.name.errors %}
+                <div class="error-message">
+                    {{ form.name.errors }}
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Select Dataset File
+                </label>
+
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">
+                        📁
+                    </div>
+
+                    <div class="drop-title">
+                        Drag & Drop Your File Here
+                    </div>
+
+                    <div class="drop-description">
+                        Or click below to browse files
+                    </div>
+
+                    <label for="id_file" class="browse-btn">
+                        Browse Files
+                    </label>
+
+                    <input
+                        type="file"
+                        name="file"
+                        id="id_file"
+                        class="file-input"
+                        accept=".csv,.xlsx"
+                        required
+                    >
+
+                    <div class="help-text">
+                        Supported formats: CSV, XLSX | Maximum size: 10 MB
+                    </div>
+
+                </div>
+
+
+                <div class="selected-file" id="selectedFile">
+
+                    <div class="file-icon">
+                        📄
+                    </div>
+
+                    <div class="file-details">
+
+                        <div class="file-name" id="fileName"></div>
+
+                        <div class="file-size" id="fileSize"></div>
+
+                        <div class="file-status">
+                            ✓ File selected and ready to upload
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="remove-file"
+                            id="removeFile">
+                        Remove
+                    </button>
+
+                </div>
+
+
+                {% if form.file.errors %}
+                <div class="error-message">
+                    {{ form.file.errors }}
+                </div>
+                {% endif %}
+
+                <div class="error-message" id="clientError"></div>
+
+            </div>
+
+
+            {% if form.non_field_errors %}
+            <div class="error-message">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+
+            <div class="button-group">
+
+                <a href="{% url 'business_dashboard' %}"
+                   class="btn secondary-btn">
+                    Back to Dashboard
+                </a>
+
+                <button type="submit"
+                        class="btn primary-btn"
+                        id="uploadButton">
+                    Upload Dataset
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div class="note">
+            <strong>Important:</strong>
+            Make sure your CSV or Excel file contains valid
+            business data with column headers. Your uploaded
+            dataset will be securely associated with your business.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const fileInput = document.getElementById("id_file");
+    const dropZone = document.getElementById("dropZone");
+    const selectedFile = document.getElementById("selectedFile");
+
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+
+    const removeFile = document.getElementById("removeFile");
+    const clientError = document.getElementById("clientError");
+
+    const uploadForm = document.querySelector("form");
+    const uploadButton = document.getElementById("uploadButton");
+
+
+    function formatFileSize(bytes) {
+
+        if (bytes < 1024) {
+            return bytes + " Bytes";
+        }
+
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(2) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+
+    function displayFile(file) {
+
+        clientError.textContent = "";
+
+        if (!file) {
+            return;
+        }
+
+        const extension = file.name.split(".").pop().toLowerCase();
+
+        if (!["csv", "xlsx"].includes(extension)) {
+
+            clientError.textContent =
+                "Only CSV and XLSX files are allowed.";
+
+            fileInput.value = "";
+            selectedFile.style.display = "none";
+
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+
+            clientError.textContent =
+                "File size must not exceed 10 MB.";
+
+            fileInput.value = "";
+            selectedFile.style.display = "none";
+
+            return;
+        }
+
+        fileName.textContent = file.name;
+
+        fileSize.textContent =
+            "File Size: " + formatFileSize(file.size);
+
+        selectedFile.style.display = "flex";
+
+    }
+
+
+    fileInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (file) {
+            displayFile(file);
+        }
+
+    });
+
+
+    dropZone.addEventListener("dragover", function(event) {
+
+        event.preventDefault();
+
+        dropZone.classList.add("drag-over");
+
+    });
+
+
+    dropZone.addEventListener("dragleave", function() {
+
+        dropZone.classList.remove("drag-over");
+
+    });
+
+
+    dropZone.addEventListener("drop", function(event) {
+
+        event.preventDefault();
+
+        dropZone.classList.remove("drag-over");
+
+        const files = event.dataTransfer.files;
+
+        if (files.length > 0) {
+
+            fileInput.files = files;
+
+            displayFile(files[0]);
+
+        }
+
+    });
+
+
+    removeFile.addEventListener("click", function() {
+
+        fileInput.value = "";
+
+        selectedFile.style.display = "none";
+
+        clientError.textContent = "";
+
+    });
+
+
+    uploadForm.addEventListener("submit", function(event) {
+
+        if (!fileInput.files.length) {
+
+            event.preventDefault();
+
+            clientError.textContent =
+                "Please select a dataset file before uploading.";
+
+            return;
+
+        }
+
+        uploadButton.textContent = "Uploading...";
+
+        uploadButton.disabled = true;
+
+        uploadButton.style.opacity = "0.7";
+
+    });
+
+</script>
+
+</body>
+</html>

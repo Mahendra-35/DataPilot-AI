@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | DataPilot AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary: #1E40AF;
+            --primary-dark: #1E3A8A;
+            --secondary: #38BDF8;
+            --accent: #0EA5E9;
+
+            --background: #F0F9FF;
+            --surface: #FFFFFF;
+            --heading: #172554;
+            --text: #475569;
+            --muted: #64748B;
+
+            --border: #CBD5E1;
+            --input-bg: #F8FAFC;
+            --error: #B91C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            color: var(--heading);
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND DECORATION */
+
+        .background-shape {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(2px);
+        }
+
+        .shape-one {
+            width: 350px;
+            height: 350px;
+            background: rgba(56, 189, 248, 0.12);
+            top: -120px;
+            right: -100px;
+            animation: floatOne 9s ease-in-out infinite;
+        }
+
+        .shape-two {
+            width: 280px;
+            height: 280px;
+            background: rgba(30, 64, 175, 0.07);
+            bottom: -100px;
+            left: -80px;
+            animation: floatTwo 11s ease-in-out infinite;
+        }
+
+        @keyframes floatOne {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(25px);
+            }
+        }
+
+        @keyframes floatTwo {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1220px;
+            min-height: 730px;
+
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+
+            background: var(--surface);
+            border-radius: 22px;
+            overflow: hidden;
+
+            box-shadow: 0 25px 70px rgba(23, 37, 84, 0.10);
+
+            animation: containerEntry 0.8s ease both;
+        }
+
+        @keyframes containerEntry {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel {
+            background: linear-gradient(
+                145deg,
+                #EFF6FF,
+                #E0F2FE
+            );
+
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.12);
+            right: -120px;
+            top: 180px;
+        }
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            background: var(--primary);
+            color: white;
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+            font-weight: 800;
+
+            box-shadow: 0 7px 18px rgba(30, 64, 175, 0.22);
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--heading);
+            letter-spacing: -0.7px;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        /* HERO */
+
+        .hero-content {
+            margin-top: 42px;
+            position: relative;
+            z-index: 1;
+            animation: contentEntry 0.9s ease 0.2s both;
+        }
+
+        @keyframes contentEntry {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            background: #DBEAFE;
+            color: var(--primary);
+
+            padding: 9px 15px;
+            border-radius: 30px;
+
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+
+            margin-bottom: 25px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #0EA5E9;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.13);
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+            color: var(--heading);
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 440px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        /* FEATURES */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #DBEAFE;
+            border-radius: 11px;
+            padding: 14px;
+
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+            box-shadow: 0 9px 22px rgba(30, 64, 175, 0.09);
+        }
+
+        .feature-icon {
+            width: 37px;
+            height: 37px;
+            flex-shrink: 0;
+
+            background: #DBEAFE;
+            color: var(--primary);
+
+            border-radius: 9px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .feature-info h4 {
+            font-size: 11px;
+            color: var(--heading);
+            margin-bottom: 5px;
+        }
+
+        .feature-info p {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* ANALYTICS PREVIEW */
+
+        .analytics-preview {
+            background: white;
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 21px;
+            margin-top: 27px;
+
+            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.04);
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preview-header h3 {
+            font-size: 13px;
+            color: var(--heading);
+        }
+
+        .preview-label {
+            background: #E0F2FE;
+            color: var(--primary);
+            padding: 6px 9px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .chart-area {
+            height: 105px;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 8px;
+        }
+
+        .chart-bar {
+            width: 11%;
+            border-radius: 5px 5px 0 0;
+
+            background: linear-gradient(
+                to top,
+                #1E40AF,
+                #38BDF8
+            );
+
+            transform-origin: bottom;
+            animation: growBar 1s ease both;
+        }
+
+        .chart-bar:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .chart-bar:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .chart-bar:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .chart-bar:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .chart-bar:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .chart-bar:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes growBar {
+            from {
+                transform: scaleY(0);
+            }
+
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        .chart-caption {
+            text-align: center;
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* FOOTER */
+
+        .left-footer {
+            margin-top: 30px;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+
+            color: var(--muted);
+            font-size: 10px;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            padding: 55px 58px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-content {
+            animation: contentEntry 0.9s ease 0.3s both;
+        }
+
+        .form-top-label {
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .form-heading {
+            margin-bottom: 31px;
+        }
+
+        .form-heading h2 {
+            color: var(--heading);
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -0.9px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* FORM FIELDS */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--heading);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+
+            padding: 0 14px;
+
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            outline: none;
+            color: #1E293B;
+            font-size: 13px;
+
+            transition: border-color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        background 0.2s ease;
+        }
+
+        .form-group input:focus {
+            background: #FFFFFF;
+            border-color: var(--primary);
+
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.10);
+        }
+
+        .form-group input::placeholder {
+            color: var(--muted);
+        }
+
+        /* SELECT AND TEXTAREA */
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            outline: none;
+            color: #1E293B;
+            font-size: 13px;
+
+            transition: border-color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        background 0.2s ease;
+        }
+
+        .form-group select {
+            height: 49px;
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background: #FFFFFF;
+            border-color: var(--primary);
+
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.10);
+        }
+
+        /* PASSWORD */
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        /* ERRORS */
+
+        .error-message {
+            color: var(--error);
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .error-message ul {
+            padding-left: 18px;
+        }
+
+        .general-errors {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: var(--error);
+
+            border-radius: 9px;
+            padding: 13px;
+
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            height: 51px;
+
+            background: linear-gradient(
+                110deg,
+                #1E40AF,
+                #2563EB
+            );
+
+            color: #FFFFFF;
+            border: none;
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            cursor: pointer;
+            margin-top: 7px;
+
+            box-shadow: 0 7px 18px rgba(30, 64, 175, 0.17);
+
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 11px 24px rgba(30, 64, 175, 0.23);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:focus-visible,
+        .toggle-password:focus-visible {
+            outline: 3px solid #7DD3FC;
+            outline-offset: 3px;
+        }
+
+        /* LOGIN */
+
+        .login-section {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .login-section a {
+            color: var(--primary);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .login-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* SECURITY */
+
+        .security-note {
+            margin-top: 27px;
+
+            padding: 14px;
+
+            background: #F0F9FF;
+            border: 1px solid #DBEAFE;
+            border-radius: 9px;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .security-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #DBEAFE;
+            color: var(--primary);
+
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .security-note p {
+            color: var(--text);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 650px;
+            }
+
+            .left-panel {
+                padding: 40px;
+            }
+
+            .right-panel {
+                padding: 45px 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .left-panel,
+            .right-panel {
+                padding: 28px 22px;
+            }
+
+            .hero-content h1 {
+                font-size: 29px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .left-footer {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="main-container">
+
+        <!-- LEFT PANEL -->
+
+        <section class="left-panel">
+
+            <div>
+
+                <!-- BRAND -->
+
+                <div class="brand">
+
+                    <div class="brand-logo">
+                        D
+                    </div>
+
+                    <div class="brand-name">
+                        DataPilot <span>AI</span>
+                    </div>
+
+                </div>
+
+                <!-- HERO -->
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+
+                        <span class="badge-dot"></span>
+
+                        INTELLIGENCE FOR BETTER BUSINESS
+
+                    </div>
+
+                    <h1>
+                        Transform Business Data Into
+                        <span>Intelligent Decisions.</span>
+                    </h1>
+
+                    <p class="hero-description">
+
+                        Unlock the power of your business data.
+                        Discover customer patterns, understand
+                        performance and make smarter decisions
+                        with AI-powered business intelligence.
+
+                    </p>
+
+                    <!-- FEATURES -->
+
+                    <div class="feature-grid">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">▦</div>
+
+                            <div class="feature-info">
+                                <h4>Business Analytics</h4>
+                                <p>Understand performance</p>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">◉</div>
+
+                            <div class="feature-info">
+                                <h4>Customer Intelligence</h4>
+                                <p>Discover customer patterns</p>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">✦</div>
+
+                            <div class="feature-info">
+                                <h4>AI-Powered Insights</h4>
+                                <p>Intelligent recommendations</p>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">▥</div>
+
+                            <div class="feature-info">
+                                <h4>Power BI Analytics</h4>
+                                <p>Advanced visual reports</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ANALYTICS PREVIEW -->
+
+                    <div class="analytics-preview">
+
+                        <div class="preview-header">
+
+                            <h3>Business Analytics Preview</h3>
+
+                            <span class="preview-label">
+                                SAMPLE VISUAL
+                            </span>
+
+                        </div>
+
+                        <div class="chart-area">
+
+                            <div class="chart-bar" style="height:35%"></div>
+                            <div class="chart-bar" style="height:55%"></div>
+                            <div class="chart-bar" style="height:45%"></div>
+                            <div class="chart-bar" style="height:75%"></div>
+                            <div class="chart-bar" style="height:60%"></div>
+                            <div class="chart-bar" style="height:90%"></div>
+
+                        </div>
+
+                        <div class="chart-caption">
+                            Illustrative preview — not live business data.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="left-footer">
+
+                <span>© 2026 DataPilot AI</span>
+
+                <span>Business Intelligence Platform</span>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+
+        <section class="right-panel">
+
+            <div class="form-content">
+
+                <div class="form-top-label">
+                    GET STARTED
+                </div>
+
+                <div class="form-heading">
+
+                    <h2>Create Your Account</h2>
+
+                    <p>
+                        Start your business intelligence journey
+                        with DataPilot AI.
+                    </p>
+
+                </div>
+
+                <!-- REGISTRATION FORM -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                        <div class="general-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% if form.username.errors %}
+
+                            <div class="error-message">
+                                {{ form.username.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% if form.email.errors %}
+
+                            <div class="error-message">
+                                {{ form.email.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- BUSINESS DETAILS -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.business_name.id_for_label }}">
+                            Business Name
+                        </label>
+
+                        {{ form.business_name }}
+
+                        {% if form.business_name.errors %}
+
+                            <div class="error-message">
+                                {{ form.business_name.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ form.industry.id_for_label }}">
+                            Industry
+                        </label>
+
+                        {{ form.industry }}
+
+                        {% if form.industry.errors %}
+
+                            <div class="error-message">
+                                {{ form.industry.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ form.contact_person.id_for_label }}">
+                            Contact Person
+                        </label>
+
+                        {{ form.contact_person }}
+
+                        {% if form.contact_person.errors %}
+
+                            <div class="error-message">
+                                {{ form.contact_person.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ form.phone_number.id_for_label }}">
+                            Phone Number
+                        </label>
+
+                        {{ form.phone_number }}
+
+                        {% if form.phone_number.errors %}
+
+                            <div class="error-message">
+                                {{ form.phone_number.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ form.business_email.id_for_label }}">
+                            Business Email
+                        </label>
+
+                        {{ form.business_email }}
+
+                        {% if form.business_email.errors %}
+
+                            <div class="error-message">
+                                {{ form.business_email.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="{{ form.address.id_for_label }}">
+                            Business Address
+                        </label>
+
+                        {{ form.address }}
+
+                        {% if form.address.errors %}
+
+                            <div class="error-message">
+                                {{ form.address.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper password-wrapper">
+
+                            {{ form.password1 }}
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('id_password1', this)"
+                                aria-label="Show password">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        {% if form.password1.errors %}
+
+                            <div class="error-message">
+                                {{ form.password1.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-wrapper password-wrapper">
+
+                            {{ form.password2 }}
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('id_password2', this)"
+                                aria-label="Show confirm password">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        {% if form.password2.errors %}
+
+                            <div class="error-message">
+                                {{ form.password2.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit" class="submit-btn">
+                        Create Your Account
+                    </button>
+
+                </form>
+
+                <!-- LOGIN -->
+
+                <div class="login-section">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">Sign In</a>
+
+                </div>
+
+                <!-- SECURITY -->
+
+                <div class="security-note">
+
+                    <div class="security-icon">◆</div>
+
+                    <p>
+
+                        Your account security matters.
+                        DataPilot AI uses Django's secure
+                        password hashing and authentication
+                        mechanisms.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PASSWORD VISIBILITY -->
+
+    <script>
+
+        function togglePassword(inputId, button) {
+
+            const passwordInput =
+                document.getElementById(inputId);
+
+            if (!passwordInput) {
+                return;
+            }
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                button.textContent = "Hide";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+            } else {
+
+                passwordInput.type = "password";
+
+                button.textContent = "Show";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check Your Email | DataPilot AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F0F9FF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 480px;
+            padding: 45px 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(30, 64, 175, 0.12);
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .email-icon {
+            width: 80px;
+            height: 80px;
+            background: #DBEAFE;
+            color: #1E40AF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .notice {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            padding: 15px;
+            border-radius: 10px;
+            color: #1E40AF;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 22px 0;
+        }
+
+        a {
+            display: inline-block;
+            background: linear-gradient(100deg, #1E40AF, #0EA5E9);
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.2);
+        }
+
+        .brand {
+            margin-top: 30px;
+            color: #1E40AF;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="email-icon">
+            ✉
+        </div>
+
+        <h1>Check Your Email!</h1>
+
+        <p>
+            Thank you for registering with DataPilot AI.
+            Your account has been created successfully.
+        </p>
+
+        <div class="notice">
+            We have generated an email verification link.
+            Please check your email and click the link
+            to activate your account.
+        </div>
+
+        <p>
+            Your account will remain inactive until
+            your email address is verified.
+        </p>
+
+        <a href="{% url 'register' %}">
+            Back to Registration
+        </a>
+
+        <div class="brand">
+            DataPilot AI
+        </div>
+
+    </div>
+
+</body>
+
+</html>

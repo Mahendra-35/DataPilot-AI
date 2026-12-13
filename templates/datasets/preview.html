@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dataset Preview | DataPilot AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F1F5F9;
+            color: #172554;
+        }
+
+        .header {
+            background: #FFFFFF;
+            padding: 20px 5%;
+            border-bottom: 1px solid #DBEAFE;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1E40AF;
+        }
+
+        .logo span {
+            color: #0EA5E9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 650;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #1E40AF;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1E3A8A;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: #E0F2FE;
+            color: #1E40AF;
+            border: 1px solid #BAE6FD;
+        }
+
+        .secondary-btn:hover {
+            background: #BAE6FD;
+        }
+
+        .download-btn {
+            background: #0F766E;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #115E59;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+            word-break: break-word;
+        }
+
+        .page-heading p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .heading-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .info-card {
+            background: #FFFFFF;
+            padding: 23px;
+            border: 1px solid #DBEAFE;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .info-card:hover,
+        .quality-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.07);
+        }
+
+        .card-label {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1E40AF;
+            word-break: break-word;
+        }
+
+        .quality-section {
+            margin-bottom: 32px;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .quality-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #DBEAFE;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .quality-card .label {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .quality-card .number {
+            color: #1E40AF;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .quality-card .description {
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .score-panel {
+            background: white;
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 32px;
+        }
+
+        .score-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .score-content p {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .score-right {
+            text-align: right;
+        }
+
+        .score-number {
+            color: #1E40AF;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .score-label {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1E40AF;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 22px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #1E40AF, #38BDF8);
+            border-radius: 20px;
+            transition: width 0.8s ease;
+        }
+
+        .score-note {
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-size: 19px;
+        }
+
+        .panel-subtitle {
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1E40AF;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Column Mapping */
+
+        .mapping-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .mapping-card {
+            background: #F8FAFC;
+            border: 1px solid #DBEAFE;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .mapping-label {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .mapping-value {
+            color: #1E40AF;
+            font-size: 15px;
+            font-weight: 750;
+            word-break: break-word;
+        }
+
+        .mapping-detected,
+        .mapping-not-detected {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .mapping-detected {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .mapping-not-detected {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        /* Mapping Validation */
+
+        .validation-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .validation-stat {
+            padding: 18px;
+            border: 1px solid #DBEAFE;
+            border-radius: 10px;
+            background: #F8FAFC;
+        }
+
+        .validation-stat .label {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .validation-stat .value {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1E40AF;
+        }
+
+        .validation-stat.valid-stat .value {
+            color: #15803D;
+        }
+
+        .validation-stat.missing-stat .value,
+        .validation-stat.invalid-stat .value {
+            color: #B91C1C;
+        }
+
+        .readiness-ready {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .readiness-review {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .readiness-not-ready {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .validation-table {
+            min-width: 650px;
+        }
+
+        .validation-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .validation-valid {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .validation-missing,
+        .validation-invalid {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .validation-optional {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .validation-message {
+            color: #475569;
+            font-size: 12px;
+            white-space: normal;
+            min-width: 200px;
+            line-height: 1.5;
+        }
+
+        .validation-note {
+            padding: 16px;
+            border-radius: 9px;
+            margin-top: 18px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .validation-note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .validation-note.success {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #166534;
+        }
+
+        .validation-note.warning {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+        }
+
+        .validation-note.error {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #EFF6FF;
+            color: #1E40AF;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #475569;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .excellent,
+        .suggestion-recommended {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .good {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .attention,
+        .suggestion-review {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .poor {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        /* Insights */
+
+        .insights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 16px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 9px;
+        }
+
+        .insight-icon {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .insight-warning .insight-icon {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .insight-info .insight-icon {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .insight-text {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .insight-text strong {
+            display: block;
+            color: #172554;
+            margin-bottom: 3px;
+        }
+
+        .no-insights {
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #BBF7D0;
+            border-radius: 9px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        /* Cleaning Suggestions */
+
+        .suggestion-item {
+            background: #F8FAFC;
+            border: 1px solid #DBEAFE;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .suggestion-icon {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: 800;
+        }
+
+        .suggestion-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .suggestion-content h3 {
+            color: #172554;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .suggestion-content p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 7px;
+        }
+
+        .suggestion-meta {
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .suggestion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .empty-state,
+        .error-state {
+            text-align: center;
+            padding: 40px 15px;
+            color: #64748B;
+        }
+
+        .empty-state h3,
+        .error-state h3 {
+            margin-bottom: 10px;
+            color: #172554;
+        }
+
+        .error-state {
+            color: #B91C1C;
+        }
+
+        .footer-note {
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 13px;
+            line-height: 1.6;
+        }
+
+        /* Cleaning CTA */
+
+        .cleaning-cta {
+            background: linear-gradient(120deg, #1E40AF, #2563EB);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cleaning-cta h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .cleaning-cta p {
+            color: #DBEAFE;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .cleaning-cta .btn {
+            background: white;
+            color: #1E40AF;
+            white-space: nowrap;
+        }
+
+        .cleaning-cta .btn:hover {
+            background: #E0F2FE;
+            transform: translateY(-2px);
+        }
+
+        /* Cleaned Versions */
+
+        .version-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .version-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: #F8FAFC;
+            border: 1px solid #DBEAFE;
+            border-radius: 11px;
+            transition: 0.3s;
+        }
+
+        .version-item:hover {
+            border-color: #93C5FD;
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.06);
+        }
+
+        .version-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .version-info h3 {
+            color: #172554;
+            font-size: 15px;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .version-info p {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .version-stats {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .version-stat {
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .version-stat strong {
+            color: #1E40AF;
+        }
+
+        .version-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .saved-badge {
+            display: inline-block;
+            background: #DCFCE7;
+            color: #166534;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Messages */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .message.error {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .message.warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        @media(max-width: 900px) {
+            .quality-grid,
+            .mapping-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .panel,
+            .score-panel {
+                padding: 18px;
+            }
+
+            .score-right {
+                text-align: left;
+            }
+
+            .cleaning-cta {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .version-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .version-actions {
+                width: 100%;
+            }
+
+            .validation-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .quality-grid,
+            .mapping-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .score-number {
+                font-size: 32px;
+            }
+
+            .suggestion-item {
+                padding: 13px;
+            }
+
+            .heading-actions {
+                width: 100%;
+            }
+
+            .version-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            DataPilot <span>AI</span>
+        </div>
+
+        <a href="{% url 'business_dashboard' %}" class="btn primary-btn">
+            Back to Dashboard
+        </a>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div>
+                <h1>{{ dataset.name }}</h1>
+                <p>Explore your dataset, data quality and profiling insights.</p>
+            </div>
+
+            <div class="heading-actions">
+
+                <a href="{% url 'dataset_list' %}" class="btn secondary-btn">
+                    My Datasets
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ORIGINAL DATASET INFORMATION -->
+
+        <section class="info-grid">
+
+            <div class="info-card">
+                <div class="card-label">Dataset Name</div>
+                <div class="card-value">{{ dataset.name }}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-label">Total Columns</div>
+                <div class="card-value">{{ dataset.column_count }}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-label">Total Records</div>
+                <div class="card-value">{{ dataset.row_count }}</div>
+            </div>
+
+        </section>
+
+
+        <!-- CLEANED VERSIONS -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Cleaned Versions</h2>
+
+                    <p class="panel-subtitle">
+                        View and download your previously saved cleaned datasets.
+                    </p>
+                </div>
+
+                <span class="badge">
+                    {{ cleaned_versions|length }} Versions
+                </span>
+
+            </div>
+
+            {% if cleaned_versions %}
+
+                <div class="version-list">
+
+                    {% for version in cleaned_versions %}
+
+                        <div class="version-item">
+
+                            <div class="version-info">
+
+                                <h3>{{ version.name }}</h3>
+
+                                <p>
+                                    Created:
+                                    {{ version.created_at|date:"d M Y, h:i A" }}
+                                </p>
+
+                                <span class="saved-badge">
+                                    Successfully Saved
+                                </span>
+
+                                <div class="version-stats">
+
+                                    <div class="version-stat">
+                                        Rows:
+                                        <strong>{{ version.row_count }}</strong>
+                                    </div>
+
+                                    <div class="version-stat">
+                                        Columns:
+                                        <strong>{{ version.column_count }}</strong>
+                                    </div>
+
+                                    <div class="version-stat">
+                                        Actions:
+                                        <strong>{{ version.cleaning_actions|length }}</strong>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="version-actions">
+
+                                <a
+                                    href="{% url 'download_cleaned_dataset' version.id %}"
+                                    class="btn download-btn">
+                                    Download ↓
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <p class="footer-note">
+                    Your original dataset remains unchanged. Each cleaned version
+                    is stored separately.
+                </p>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No Cleaned Versions Yet</h3>
+
+                    <p>
+                        You haven't saved any cleaned versions of this dataset.
+                    </p>
+
+                    <p style="margin-top: 8px;">
+                        Select cleaning actions and approve them to create
+                        your first cleaned version.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        {% if error %}
+
+            <section class="panel">
+
+                <div class="error-state">
+                    <h3>Unable to Analyze Dataset</h3>
+                    <p>{{ error }}</p>
+                </div>
+
+            </section>
+
+        {% elif profile %}
+
+
+            <!-- DETECTED COLUMN MAPPING -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Detected Column Mapping</h2>
+
+                        <p class="panel-subtitle">
+                            DataPilot AI identifies important columns for business analytics.
+                        </p>
+                    </div>
+
+                    <span class="badge">
+                        Automatic Detection
+                    </span>
+
+                </div>
+
+                <div class="mapping-grid">
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Date Column</div>
+
+                        {% if column_mapping.date %}
+                            <div class="mapping-value">{{ column_mapping.date }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Revenue Column</div>
+
+                        {% if column_mapping.revenue %}
+                            <div class="mapping-value">{{ column_mapping.revenue }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Quantity Column</div>
+
+                        {% if column_mapping.quantity %}
+                            <div class="mapping-value">{{ column_mapping.quantity }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Customer Column</div>
+
+                        {% if column_mapping.customer_id %}
+                            <div class="mapping-value">{{ column_mapping.customer_id }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Product Column</div>
+
+                        {% if column_mapping.product_id %}
+                            <div class="mapping-value">{{ column_mapping.product_id }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mapping-card">
+                        <div class="mapping-label">Category Column</div>
+
+                        {% if column_mapping.category %}
+                            <div class="mapping-value">{{ column_mapping.category }}</div>
+                            <span class="mapping-detected">Detected</span>
+                        {% else %}
+                            <div class="mapping-value">Not Available</div>
+                            <span class="mapping-not-detected">Not Detected</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <p class="footer-note">
+                    These mappings are automatically detected from your uploaded
+                    dataset. Detection does not modify your original data.
+                </p>
+
+            </section>
+
+
+            <!-- COLUMN MAPPING VALIDATION -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Column Mapping Validation</h2>
+
+                        <p class="panel-subtitle">
+                            DataPilot AI checks whether detected columns are suitable
+                            for business analytics.
+                        </p>
+                    </div>
+
+                    {% if mapping_validation %}
+
+                        {% if mapping_validation.readiness == 'Ready' %}
+
+                            <span class="badge readiness-ready">
+                                Ready for Analytics
+                            </span>
+
+                        {% elif mapping_validation.readiness == 'Needs Review' %}
+
+                            <span class="badge readiness-review">
+                                Needs Review
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge readiness-not-ready">
+                                Not Ready
+                            </span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="badge readiness-review">
+                            Validation Unavailable
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if mapping_validation %}
+
+
+                    <!-- VALIDATION SUMMARY -->
+
+                    <div class="validation-summary">
+
+                        <div class="validation-stat valid-stat">
+
+                            <div class="label">Valid Columns</div>
+
+                            <div class="value">
+                                {{ mapping_validation.valid_count }}
+                            </div>
+
+                        </div>
+
+                        <div class="validation-stat missing-stat">
+
+                            <div class="label">Missing Required Columns</div>
+
+                            <div class="value">
+                                {{ mapping_validation.missing_count }}
+                            </div>
+
+                        </div>
+
+                        <div class="validation-stat invalid-stat">
+
+                            <div class="label">Invalid Columns</div>
+
+                            <div class="value">
+                                {{ mapping_validation.invalid_count }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FIELD VALIDATION TABLE -->
+
+                    <div class="table-wrapper">
+
+                        <table class="validation-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Business Field</th>
+                                    <th>Detected Column</th>
+                                    <th>Requirement</th>
+                                    <th>Status</th>
+                                    <th>Validation Message</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for item in mapping_validation.results %}
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>{{ item.field|title }}</strong>
+                                        </td>
+
+                                        <td>
+                                            {% if item.column %}
+                                                {{ item.column }}
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if item.required %}
+                                                Required
+                                            {% else %}
+                                                Optional
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+
+                                            {% if item.status == 'valid' %}
+
+                                                <span class="validation-status validation-valid">
+                                                    Valid
+                                                </span>
+
+                                            {% elif item.status == 'missing' %}
+
+                                                <span class="validation-status validation-missing">
+                                                    Missing
+                                                </span>
+
+                                            {% elif item.status == 'invalid' %}
+
+                                                <span class="validation-status validation-invalid">
+                                                    Invalid
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="validation-status validation-optional">
+                                                    Not Detected
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td class="validation-message">
+                                            {{ item.message }}
+                                        </td>
+
+                                    </tr>
+
+                                {% empty %}
+
+                                    <tr>
+                                        <td colspan="5">
+                                            No validation results available.
+                                        </td>
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- VALIDATION RECOMMENDATIONS -->
+
+                    {% if mapping_validation.readiness == 'Ready' %}
+
+                        <div class="validation-note success">
+
+                            <strong>Dataset Ready!</strong>
+
+                            <p>
+                                The required revenue column has been detected and passed
+                                the current validation checks. You can proceed with the
+                                analytics supported by the available columns.
+                            </p>
+
+                        </div>
+
+                    {% elif mapping_validation.readiness == 'Needs Review' %}
+
+                        <div class="validation-note warning">
+
+                            <strong>Review Recommended</strong>
+
+                            <p>
+                                Some detected optional columns did not pass validation.
+                                Review the validation messages before using those fields
+                                in business analytics.
+                            </p>
+
+                            <p>
+                                Missing optional columns are not necessarily blockers.
+                                Some analytics features may be unavailable without them.
+                            </p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="validation-note error">
+
+                            <strong>Dataset Not Ready</strong>
+
+                            <p>
+                                The required revenue column is missing or invalid.
+                                Reliable revenue analytics cannot proceed until this
+                                issue is corrected.
+                            </p>
+
+                            <p>
+                                Check your uploaded dataset and ensure it contains
+                                a valid numeric revenue or sales column.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <p class="footer-note">
+                        Validation checks column availability and basic data types.
+                        It does not modify your original dataset.
+                    </p>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <h3>Validation Not Available</h3>
+
+                        <p>
+                            Column mapping validation could not be completed.
+                            Please check the dataset analysis process.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- DATA QUALITY OVERVIEW -->
+
+            <section class="quality-section">
+
+                <div class="section-heading">
+                    <h2>Data Quality Overview</h2>
+                    <p>Summary of your dataset's structure and quality.</p>
+                </div>
+
+                <div class="quality-grid">
+
+                    <div class="quality-card">
+                        <div class="label">Total Records</div>
+                        <div class="number">{{ profile.total_rows }}</div>
+                        <div class="description">Total data rows</div>
+                    </div>
+
+                    <div class="quality-card">
+                        <div class="label">Missing Values</div>
+                        <div class="number">{{ profile.missing_values }}</div>
+                        <div class="description">Empty or missing cells</div>
+                    </div>
+
+                    <div class="quality-card">
+                        <div class="label">Duplicate Records</div>
+                        <div class="number">{{ profile.duplicate_rows }}</div>
+                        <div class="description">Repeated complete rows</div>
+                    </div>
+
+                    <div class="quality-card">
+                        <div class="label">Completeness</div>
+                        <div class="number">{{ profile.completeness }}%</div>
+                        <div class="description">Percentage of populated cells</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUALITY SCORE -->
+
+            <section class="score-panel">
+
+                <div class="score-content">
+
+                    <div>
+                        <h3>Overall Data Quality Score</h3>
+                        <p>Calculated using missing values and duplicate records.</p>
+                    </div>
+
+                    <div class="score-right">
+
+                        <div class="score-number">
+                            {{ profile.quality_score }}%
+                        </div>
+
+                        <span class="score-label">
+                            {{ profile.quality_label }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill"
+                        id="qualityProgress"
+                        data-score="{{ profile.quality_score }}">
+                    </div>
+
+                </div>
+
+                <p class="score-note">
+                    Preliminary rule-based quality score, not an ML prediction.
+                </p>
+
+            </section>
+
+
+            <!-- COLUMN PROFILING -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Column Profiling</h2>
+
+                    <span class="badge">
+                        {{ profile.total_columns }} Columns
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Data Type</th>
+                                <th>Missing Values</th>
+                                <th>Missing %</th>
+                                <th>Unique Values</th>
+                                <th>Quality</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for column in profile.column_profiles %}
+
+                                <tr>
+
+                                    <td><strong>{{ column.column_name }}</strong></td>
+
+                                    <td>{{ column.data_type }}</td>
+
+                                    <td>{{ column.missing_count }}</td>
+
+                                    <td>{{ column.missing_percentage }}%</td>
+
+                                    <td>{{ column.unique_count }}</td>
+
+                                    <td>
+
+                                        {% if column.quality == 'Excellent' %}
+
+                                            <span class="status excellent">
+                                                Excellent
+                                            </span>
+
+                                        {% elif column.quality == 'Good' %}
+
+                                            <span class="status good">
+                                                Good
+                                            </span>
+
+                                        {% elif column.quality == 'Needs Attention' %}
+
+                                            <span class="status attention">
+                                                Needs Attention
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status poor">
+                                                Poor
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="6">
+                                        No column information available.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- DATA QUALITY INSIGHTS -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Data Quality Insights</h2>
+
+                    <span class="badge">
+                        {{ profile.insights|length }} Findings
+                    </span>
+
+                </div>
+
+                <div class="insights-list">
+
+                    {% for insight in profile.insights %}
+
+                        <div class="insight-item {% if insight.type == 'warning' %}insight-warning{% else %}insight-info{% endif %}">
+
+                            <div class="insight-icon">
+
+                                {% if insight.type == 'warning' %}
+                                    !
+                                {% else %}
+                                    i
+                                {% endif %}
+
+                            </div>
+
+                            <div class="insight-text">
+
+                                <strong>
+
+                                    {% if insight.column %}
+                                        {{ insight.column }}
+                                    {% else %}
+                                        Dataset Level Finding
+                                    {% endif %}
+
+                                </strong>
+
+                                {{ insight.message }}
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="no-insights">
+                            <strong>Excellent!</strong>
+                            <p>No data quality issues were detected by the current checks.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- CLEANING SUGGESTIONS -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Data Cleaning Suggestions</h2>
+
+                        <p class="panel-subtitle">
+                            Review detected issues and suggested cleaning actions.
+                        </p>
+                    </div>
+
+                    <span class="badge">
+                        {{ cleaning_suggestions|length }} Suggestions
+                    </span>
+
+                </div>
+
+                {% if cleaning_suggestions %}
+
+                    <div class="suggestion-list">
+
+                        {% for suggestion in cleaning_suggestions %}
+
+                            <div class="suggestion-item">
+
+                                <div class="suggestion-icon">
+                                    !
+                                </div>
+
+                                <div class="suggestion-content">
+
+                                    <h3>{{ suggestion.title }}</h3>
+
+                                    <p>
+                                        {{ suggestion.description }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Suggested Action:</strong>
+                                        {{ suggestion.action }}
+                                    </p>
+
+                                    <div class="suggestion-meta">
+
+                                        <p>
+                                            <strong>Records / Values:</strong>
+                                            {{ suggestion.count }}
+                                        </p>
+
+                                        {% if suggestion.column %}
+
+                                            <p>
+                                                <strong>Column:</strong>
+                                                {{ suggestion.column }}
+                                            </p>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    {% if suggestion.recommended %}
+
+                                        <span class="status suggestion-recommended">
+                                            Recommended
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status suggestion-review">
+                                            Manual Review Required
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <p class="footer-note">
+                        Cleaning operations are applied only after your approval.
+                    </p>
+
+                {% else %}
+
+                    <div class="no-insights">
+
+                        <strong>No Cleaning Suggestions!</strong>
+
+                        <p style="margin-top: 6px;">
+                            Your dataset passed the current cleaning checks.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- CLEAN DATASET BUTTON -->
+
+            {% if cleaning_suggestions %}
+
+                <section class="cleaning-cta">
+
+                    <div>
+
+                        <h2>Improve Your Dataset Quality</h2>
+
+                        <p>
+                            Review cleaning operations, select the changes
+                            you want and preview the results before saving.
+                        </p>
+
+                    </div>
+
+                    <a href="{% url 'dataset_clean' dataset.id %}"
+                       class="btn">
+
+                        Clean Dataset →
+
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+
+        {% endif %}
+
+
+        <!-- ORIGINAL DATASET CONTENTS -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>Dataset Contents</h2>
+
+                <span class="badge">
+                    {{ dataset.get_file_type_display }}
+                </span>
+
+            </div>
+
+            {% if error %}
+
+                <div class="error-state">
+                    <h3>Unable to Preview Dataset</h3>
+                    <p>{{ error }}</p>
+                </div>
+
+            {% elif rows %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                {% for column in columns %}
+                                    <th>{{ column }}</th>
+                                {% endfor %}
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for row in rows %}
+
+                                <tr>
+
+                                    {% for value in row.values %}
+                                        <td>{{ value }}</td>
+                                    {% endfor %}
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="footer-note">
+                    Showing up to 20 rows from your uploaded dataset.
+                </p>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No Data Available</h3>
+                    <p>This dataset does not contain any previewable rows.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const progressBar = document.getElementById("qualityProgress");
+
+            if (progressBar) {
+
+                const score = parseFloat(progressBar.dataset.score) || 0;
+
+                const safeScore = Math.min(100, Math.max(0, score));
+
+                progressBar.style.width = safeScore + "%";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
