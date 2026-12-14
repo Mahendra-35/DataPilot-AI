@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 
@@ -8,90 +8,88 @@
 
     <title>{% block title %}DataPilot AI{% endblock %}</title>
 
-    <!-- Apply saved theme before page rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <script>
         (function () {
             try {
-                const savedTheme = localStorage.getItem("datapilotTheme");
-                const theme = savedTheme === "dark" ? "dark" : "light";
-                document.documentElement.setAttribute("data-theme", theme);
+                const theme = localStorage.getItem("datapilotTheme") || "light";
+
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    theme
+                );
             } catch (error) {
-                document.documentElement.setAttribute("data-theme", "light");
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    "light"
+                );
             }
         })();
     </script>
 
     <style>
-        /* =========================================
-           GLOBAL RESET
-        ========================================= */
+
+        /* =====================================
+           DESIGN SYSTEM
+        ===================================== */
+
+        :root {
+            --orange: #F58A19;
+            --orange-light: #FFF2E3;
+            --orange-gradient: linear-gradient(135deg, #FF9F24, #F47713);
+
+            --purple: #853BD1;
+            --purple-light: #F3EAFE;
+            --purple-gradient: linear-gradient(135deg, #7428E7, #A52BE4);
+
+            --page-bg: #EDF3FB;
+            --card-bg: #FFFFFF;
+            --sidebar-bg: #FFFFFF;
+
+            --text-main: #263247;
+            --text-muted: #7B8799;
+
+            --border: #E0E6EF;
+
+            --success: #16A36A;
+            --danger: #E5484D;
+
+            --sidebar-width: 265px;
+            --sidebar-mini: 82px;
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #101827;
+            --card-bg: #192437;
+            --sidebar-bg: #151F30;
+
+            --text-main: #F0F4FA;
+            --text-muted: #A3AEC0;
+
+            --border: #2C394D;
+
+            --orange-light: #392B1C;
+            --purple-light: #302341;
+        }
+
+
+        /* =====================================
+           RESET
+        ===================================== */
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
         }
-
-        :root {
-            color-scheme: light;
-
-            --primary: #2563EB;
-            --primary-hover: #1D4ED8;
-            --teal: #0D9488;
-
-            --background: #F1F5F9;
-            --sidebar-bg: #FFFFFF;
-            --card-bg: #FFFFFF;
-            --topbar-bg: rgba(255,255,255,0.94);
-
-            --text: #172033;
-            --text-secondary: #475569;
-            --muted: #64748B;
-
-            --border: #E2E8F0;
-            --hover-bg: #EFF6FF;
-            --active-bg: #EAF2FF;
-
-            --input-bg: #FFFFFF;
-            --shadow: 0 4px 20px rgba(15,23,42,0.05);
-            --overlay: rgba(15,23,42,0.50);
-
-            --transition: 0.28s ease;
-        }
-
-        /* =========================================
-           DARK THEME
-        ========================================= */
-
-        html[data-theme="dark"] {
-            color-scheme: dark;
-
-            --primary: #60A5FA;
-            --primary-hover: #93C5FD;
-            --teal: #2DD4BF;
-
-            --background: #0B1120;
-            --sidebar-bg: #111827;
-            --card-bg: #172033;
-            --topbar-bg: rgba(17,24,39,0.96);
-
-            --text: #F1F5F9;
-            --text-secondary: #CBD5E1;
-            --muted: #94A3B8;
-
-            --border: #293548;
-            --hover-bg: #1E293B;
-            --active-bg: #1E3A5F;
-
-            --input-bg: #111827;
-            --shadow: 0 4px 20px rgba(0,0,0,0.20);
-            --overlay: rgba(0,0,0,0.68);
-        }
-
-        /* =========================================
-           GLOBAL BODY
-        ========================================= */
 
         html {
             min-height: 100%;
@@ -99,767 +97,1444 @@
         }
 
         body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-main);
+
             min-height: 100vh;
-            background: var(--background);
-            color: var(--text);
+
+            overflow-x: hidden;
+
             transition:
-                background var(--transition),
-                color var(--transition);
+                background .25s ease,
+                color .25s ease;
         }
 
         button,
         a {
-            -webkit-tap-highlight-color: transparent;
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
         button {
-            font: inherit;
+            cursor: pointer;
         }
 
-        /* =========================================
-           GLOBAL THEME SUPPORT
-        ========================================= */
 
-        input,
-        select,
-        textarea {
-            background: var(--input-bg);
-            color: var(--text);
-            border-color: var(--border);
-        }
-
-        input::placeholder,
-        textarea::placeholder {
-            color: var(--muted);
-        }
-
-        /* =========================================
+        /* =====================================
            SIDEBAR
-        ========================================= */
+        ===================================== */
 
         .sidebar {
-            width: 265px;
-            height: 100vh;
-
             position: fixed;
+
             top: 0;
             left: 0;
 
-            padding: 23px 17px;
+            width: var(--sidebar-width);
+            height: 100vh;
+
+            background: var(--sidebar-bg);
+
+            border-right: 1px solid var(--border);
+
+            padding: 24px 16px;
+
+            z-index: 1000;
 
             display: flex;
             flex-direction: column;
 
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-
-            z-index: 1000;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-
-            transform: translateX(0);
-
             transition:
-                transform var(--transition),
-                background var(--transition);
+                width .3s ease,
+                transform .3s ease,
+                background .25s ease;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            animation:
+                sidebarSlideIn .55s cubic-bezier(.2, .7, .2, 1) both;
         }
 
-        .sidebar.hidden {
-            transform: translateX(-100%);
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
         }
 
-        /* =========================================
-           LOGO
-        ========================================= */
-
-        .logo {
-            padding: 5px 8px 25px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border);
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #C8CDD5;
+            border-radius: 10px;
         }
 
-        .logo a {
+
+        /* =====================================
+           BRAND
+        ===================================== */
+
+        .brand {
             display: flex;
             align-items: center;
-            gap: 11px;
 
-            text-decoration: none;
-            color: var(--text);
+            gap: 12px;
 
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.8px;
+            padding: 0 8px;
+            margin-bottom: 36px;
+
+            min-height: 42px;
+
+            animation: brandReveal .5s ease both;
+            animation-delay: .12s;
         }
 
-        .logo-icon {
-            width: 40px;
-            height: 40px;
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 13px;
+
+            background: var(--purple-gradient);
+            color: white;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            border-radius: 12px;
+            font-size: 19px;
 
-            color: #FFFFFF;
-            font-size: 21px;
+            flex-shrink: 0;
 
-            background: linear-gradient(135deg, #2563EB, #0D9488);
-            box-shadow: 0 5px 12px rgba(37,99,235,0.22);
+            box-shadow:
+                0 5px 14px rgba(133, 59, 209, .20);
+
+            transition: transform .3s ease;
         }
 
-        .logo-name span {
-            color: var(--primary);
+        .brand-icon:hover {
+            transform: rotate(-8deg) scale(1.06);
         }
 
-        /* =========================================
-           NAVIGATION
-        ========================================= */
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
 
-        .menu-title {
+            letter-spacing: -.5px;
+
+            white-space: nowrap;
+        }
+
+        .brand-name span {
+            color: var(--orange);
+        }
+
+
+        /* =====================================
+           SIDEBAR SECTION
+        ===================================== */
+
+        .sidebar-section {
+            margin-bottom: 26px;
+
+            animation: pageFadeUp .5s ease both;
+        }
+
+        .sidebar-section:nth-of-type(2) {
+            animation-delay: .08s;
+        }
+
+        .sidebar-section:nth-of-type(3) {
+            animation-delay: .15s;
+        }
+
+        .sidebar-section:nth-of-type(4) {
+            animation-delay: .22s;
+        }
+
+        .section-label {
             font-size: 10px;
             font-weight: 800;
-            color: var(--muted);
 
-            margin: 21px 12px 10px;
+            letter-spacing: 1.5px;
 
-            text-transform: uppercase;
-            letter-spacing: 1.3px;
+            color: var(--text-muted);
+
+            padding: 0 12px;
+            margin-bottom: 11px;
+
+            white-space: nowrap;
         }
 
-        .sidebar nav a {
+
+        /* =====================================
+           NAVIGATION LINKS
+        ===================================== */
+
+        .nav-link {
+            position: relative;
+            z-index: 2;
+
             display: flex;
             align-items: center;
+
             gap: 13px;
+
+            width: 100%;
 
             padding: 12px 13px;
             margin-bottom: 5px;
 
             border-radius: 10px;
 
-            text-decoration: none;
-            color: var(--text-secondary);
+            color: var(--text-muted);
 
             font-size: 13px;
             font-weight: 600;
 
-            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            cursor: pointer;
+            pointer-events: auto;
+
+            transition:
+                background .25s ease,
+                color .25s ease,
+                transform .25s ease,
+                box-shadow .25s ease;
+
+            animation: navSlideIn .4s ease both;
         }
 
-        .nav-icon {
-            width: 21px;
-            height: 21px;
+        .nav-link i {
+            width: 19px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            text-align: center;
+
+            font-size: 15px;
 
             flex-shrink: 0;
         }
 
-        .nav-icon svg {
-            width: 19px;
-            height: 19px;
+        .nav-link:not(.disabled):not(.active):hover {
+            background: var(--orange-light);
+            color: var(--orange);
 
-            stroke: currentColor;
-            stroke-width: 1.8;
-            fill: none;
-
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .sidebar nav a:hover {
-            background: var(--hover-bg);
-            color: var(--primary);
             transform: translateX(3px);
         }
 
-        .sidebar nav a.active {
-            background: var(--active-bg);
-            color: var(--primary);
-            font-weight: 700;
+        .nav-link.active {
+            background: var(--purple-light);
+            color: var(--purple);
+
+            font-weight: 800;
+
+            box-shadow:
+                inset 3px 0 0 var(--purple);
         }
 
-        /* =========================================
-           SIDEBAR FOOTER
-        ========================================= */
+        .nav-link.active i {
+            color: var(--purple);
+        }
+
+        .nav-link.active:hover {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        .nav-link.disabled {
+            opacity: .55;
+
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .coming-soon {
+            margin-left: auto;
+
+            font-size: 9px;
+
+            background: var(--orange-light);
+            color: var(--orange);
+
+            padding: 4px 6px;
+
+            border-radius: 5px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================
+           NAVIGATION STAGGER ANIMATION
+        ===================================== */
+
+        .sidebar-section .nav-link:nth-of-type(1) {
+            animation-delay: .08s;
+        }
+
+        .sidebar-section .nav-link:nth-of-type(2) {
+            animation-delay: .13s;
+        }
+
+        .sidebar-section .nav-link:nth-of-type(3) {
+            animation-delay: .18s;
+        }
+
+        .sidebar-section .nav-link:nth-of-type(4) {
+            animation-delay: .23s;
+        }
+
+        .sidebar-section .nav-link:nth-of-type(5) {
+            animation-delay: .28s;
+        }
+
+
+        /* =====================================
+           LOGOUT
+        ===================================== */
+
+        .nav-link.logout-link {
+            color: var(--danger);
+            margin-top: 5px;
+        }
+
+        .nav-link.logout-link:hover {
+            background: rgba(229, 72, 77, .10);
+            color: var(--danger);
+
+            transform: translateX(3px);
+        }
+
+
+        /* =====================================
+           SIDEBAR BOTTOM
+        ===================================== */
 
         .sidebar-bottom {
             margin-top: auto;
-            padding-top: 25px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid var(--border);
+
+            animation: pageFadeUp .5s ease both;
+            animation-delay: .25s;
         }
 
-        .sidebar-footer {
-            padding: 15px;
-            border-radius: 12px;
 
-            background: var(--hover-bg);
-            border: 1px solid var(--border);
+        /* =====================================
+           COLLAPSED SIDEBAR
+        ===================================== */
+
+        .sidebar.collapsed {
+            width: var(--sidebar-mini);
         }
 
-        .sidebar-footer strong {
-            display: block;
-            font-size: 12px;
-            color: var(--primary);
-            margin-bottom: 5px;
+        .sidebar.collapsed .brand-name,
+        .sidebar.collapsed .section-label,
+        .sidebar.collapsed .nav-text,
+        .sidebar.collapsed .coming-soon {
+            display: none;
         }
 
-        .sidebar-footer p {
-            font-size: 11px;
-            color: var(--muted);
-            line-height: 1.6;
+        .sidebar.collapsed .brand {
+            justify-content: center;
+            padding: 0;
         }
 
-        /* =========================================
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 13px 8px;
+        }
+
+        .sidebar.collapsed .nav-link:hover {
+            transform: none;
+        }
+
+
+        /* =====================================
            MAIN CONTENT
-        ========================================= */
+        ===================================== */
 
         .main {
-            margin-left: 265px;
+            margin-left: var(--sidebar-width);
+
             min-height: 100vh;
             min-width: 0;
 
-            transition: margin-left var(--transition);
+            transition: margin-left .3s ease;
         }
 
         .main.expanded {
-            margin-left: 0;
+            margin-left: var(--sidebar-mini);
         }
 
-        /* =========================================
+
+        /* =====================================
            TOPBAR
-        ========================================= */
+        ===================================== */
 
         .topbar {
-            height: 74px;
-            padding: 0 30px;
+            min-height: 76px;
+
+            background: var(--card-bg);
+
+            border-bottom: 1px solid var(--border);
 
             display: flex;
             align-items: center;
             justify-content: space-between;
 
+            padding: 0 clamp(20px, 2.2vw, 40px);
+
             position: sticky;
             top: 0;
-            z-index: 500;
 
-            background: var(--topbar-bg);
-            border-bottom: 1px solid var(--border);
+            z-index: 900;
 
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            transition: background .25s ease;
+
+            animation: topbarSlideDown .55s ease both;
         }
 
-        .topbar-left {
+        .topbar-left,
+        .topbar-right {
             display: flex;
             align-items: center;
-            gap: 16px;
-            min-width: 0;
+
+            gap: 17px;
         }
 
-        .topbar h3 {
-            color: var(--text);
-            font-size: 16px;
-            font-weight: 700;
-        }
 
-        .menu-toggle,
-        .theme-toggle {
-            width: 41px;
-            height: 41px;
+        /* =====================================
+           ICON BUTTONS
+        ===================================== */
+
+        .icon-button {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 10px;
+
+            border: 1px solid var(--border);
+
+            background: var(--card-bg);
+            color: var(--text-main);
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            border: 1px solid var(--border);
-            border-radius: 11px;
+            font-size: 15px;
 
-            background: var(--card-bg);
-            color: var(--text-secondary);
+            transition:
+                transform .25s ease,
+                color .2s ease,
+                background .2s ease,
+                border-color .2s ease;
 
-            cursor: pointer;
             flex-shrink: 0;
-
-            transition: all 0.2s ease;
         }
 
-        .menu-toggle svg,
-        .theme-toggle svg {
-            width: 20px;
-            height: 20px;
+        .icon-button:hover {
+            color: var(--purple);
 
-            stroke: currentColor;
-            stroke-width: 1.8;
-            fill: none;
+            border-color: var(--purple);
 
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            background: var(--purple-light);
+
+            transform: translateY(-2px);
         }
 
-        .menu-toggle:hover,
-        .theme-toggle:hover {
-            color: var(--primary);
-            background: var(--hover-bg);
-            border-color: var(--primary);
+        .icon-button:active {
+            transform: scale(.94);
         }
 
-        .topbar-right {
+        .page-heading {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================
+           USER PROFILE
+        ===================================== */
+
+        .topbar-user {
             display: flex;
             align-items: center;
-            gap: 12px;
+
+            gap: 10px;
         }
 
-        /* =========================================
+        .user-avatar {
+            width: 37px;
+            height: 37px;
+
+            background: var(--purple-gradient);
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            flex-shrink: 0;
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.08);
+
+            box-shadow:
+                0 5px 15px rgba(133, 59, 209, .25);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info strong {
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .user-info small {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+
+        /* =====================================
            PAGE CONTENT
-        ========================================= */
+        ===================================== */
 
         .page-content {
-            padding: 28px;
-            min-height: calc(100vh - 74px);
+            width: 100%;
+            max-width: none;
+
+            margin: 0;
+
+            padding: 30px clamp(20px, 2.2vw, 42px);
+
+            min-width: 0;
+
+            animation:
+                pageFadeUp .65s cubic-bezier(.2, .7, .2, 1) both;
+
+            animation-delay: .12s;
+        }
+
+        .page-content > * {
             min-width: 0;
         }
 
-        /* =========================================
+
+        /* =====================================
            MOBILE OVERLAY
-        ========================================= */
+        ===================================== */
 
-        .sidebar-overlay {
+        .mobile-overlay {
             display: none;
-
-            position: fixed;
-            inset: 0;
-
-            background: var(--overlay);
-            z-index: 900;
-
-            opacity: 0;
-            transition: opacity var(--transition);
         }
 
-        .sidebar-overlay.visible {
-            display: block;
-            opacity: 1;
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media (max-width: 1100px) {
+
+            .page-content {
+                padding: 25px 24px;
+            }
+
+            .topbar {
+                padding: 0 24px;
+            }
+
         }
 
-        /* =========================================
-           ACCESSIBILITY
-        ========================================= */
 
-        button:focus-visible,
-        a:focus-visible {
-            outline: 3px solid var(--primary);
-            outline-offset: 3px;
-        }
+        /* =====================================
+           MOBILE
+        ===================================== */
 
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
-
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
 
             .sidebar {
-                width: 275px;
-                max-width: 85vw;
                 transform: translateX(-100%);
+
+                width: 265px;
             }
 
             .sidebar.mobile-visible {
                 transform: translateX(0);
             }
 
-            .main {
-                margin-left: 0 !important;
+            .sidebar.collapsed {
+                width: 265px;
+            }
+
+            .sidebar.collapsed .brand-name,
+            .sidebar.collapsed .section-label,
+            .sidebar.collapsed .nav-text,
+            .sidebar.collapsed .coming-soon {
+                display: initial;
+            }
+
+            .sidebar.collapsed .brand {
+                justify-content: flex-start;
+                padding: 0 8px;
+            }
+
+            .sidebar.collapsed .nav-link {
+                justify-content: flex-start;
+                padding: 12px 13px;
+            }
+
+            .main,
+            .main.expanded {
+                margin-left: 0;
+            }
+
+            .mobile-overlay.active {
+                display: block;
+
+                position: fixed;
+                inset: 0;
+
+                background: rgba(0, 0, 0, .45);
+
+                z-index: 999;
+
+                opacity: 1;
             }
 
             .topbar {
-                height: 65px;
-                padding: 0 15px;
+                padding: 0 18px;
             }
 
-            .topbar h3 {
+            .page-content {
+                padding: 22px 18px;
+            }
+
+        }
+
+
+        /* =====================================
+           SMALL MOBILE
+        ===================================== */
+
+        @media (max-width: 520px) {
+
+            .user-info {
+                display: none;
+            }
+
+            .topbar {
+                min-height: 66px;
+                padding: 0 14px;
+            }
+
+            .topbar-left,
+            .topbar-right {
+                gap: 10px;
+            }
+
+            .page-heading {
                 font-size: 14px;
             }
 
             .page-content {
-                padding: 17px;
-                min-height: calc(100vh - 65px);
+                padding: 20px 13px;
             }
+
         }
 
-        @media (max-width: 480px) {
 
-            .topbar {
-                padding: 0 12px;
+        /* =====================================
+           KEYFRAME ANIMATIONS
+        ===================================== */
+
+        @keyframes pageFadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
             }
 
-            .topbar-left {
-                gap: 10px;
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
 
-            .topbar-right {
-                gap: 7px;
+        }
+
+        @keyframes sidebarSlideIn {
+
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
             }
 
-            .page-content {
-                padding: 13px;
+            to {
+                opacity: 1;
+                transform: translateX(0);
             }
 
-            .theme-toggle,
-            .menu-toggle {
-                width: 37px;
-                height: 37px;
+        }
+
+        @keyframes topbarSlideDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
             }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes navSlideIn {
+
+            from {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
+
+        @keyframes brandReveal {
+
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* =====================================
+           ACCESSIBILITY
+        ===================================== */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(133, 59, 209, .35);
+            outline-offset: 3px;
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
+
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+
+                transition-duration: .01ms !important;
             }
+
         }
+
     </style>
 
     {% block extra_css %}{% endblock %}
 
 </head>
 
+
 <body>
 
-    <!-- SIDEBAR -->
+{% if user.is_authenticated %}
 
-    <aside class="sidebar" id="sidebar">
+<div class="mobile-overlay" id="mobileOverlay"></div>
 
-        <div class="logo">
-            <a href="/" title="Go to DataPilot AI Home">
-                <span class="logo-icon">✦</span>
-                <span class="logo-name">DataPilot <span>AI</span></span>
-            </a>
+
+<!-- =====================================
+     SIDEBAR
+===================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-chart-line"></i>
         </div>
 
-        {% url 'business_hub' as business_hub_url %}
-        {% url 'mahi_ai:chat' as mahi_chat_url %}
-
-        <nav>
-
-            <div class="menu-title">Workspace</div>
-
-            <a href="/">
-                <span class="nav-icon">⌂</span>
-                Dashboard
-            </a>
-
-            <a href="/datasets/my-datasets/">
-                <span class="nav-icon">▤</span>
-                My Datasets
-            </a>
-
-            {% if business_hub_url %}
-            <a href="{{ business_hub_url }}">
-                <span class="nav-icon">▦</span>
-                Business Hub
-            </a>
-            {% endif %}
-
-            <div class="menu-title">Intelligence</div>
-
-            {% if mahi_chat_url %}
-            <a href="{{ mahi_chat_url }}">
-                <span class="nav-icon">✧</span>
-                Mahi AI
-            </a>
-            {% endif %}
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="sidebar-footer">
-                <strong>DataPilot AI</strong>
-                <p>Turn your business data into meaningful insights.</p>
-            </div>
-
+        <div class="brand-name">
+            DataPilot <span>AI</span>
         </div>
 
-    </aside>
+    </div>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- MAIN CONTENT -->
+    <!-- WORKSPACE -->
 
-    <main class="main" id="main">
+    <div class="sidebar-section">
 
-        <header class="topbar">
+        <div class="section-label">WORKSPACE</div>
 
-            <div class="topbar-left">
+        <a href="{% url 'home' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'business_dashboard' %}active{% endif %}">
 
-                <button
-                    class="menu-toggle"
-                    id="menuToggle"
-                    type="button"
+            <i class="fa-solid fa-house"></i>
+
+            <span class="nav-text">Dashboard</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-building"></i>
+
+            <span class="nav-text">Business Hub</span>
+
+            <span class="coming-soon">SOON</span>
+
+        </a>
+
+
+        <a href="{% url 'business_profile' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'business_profile' %}active{% endif %}">
+
+            <i class="fa-solid fa-id-card"></i>
+
+            <span class="nav-text">Business Profile</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- DATA MANAGEMENT -->
+
+    <div class="sidebar-section">
+
+        <div class="section-label">DATA MANAGEMENT</div>
+
+
+        <a href="{% url 'dataset_upload' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'dataset_upload' %}active{% endif %}">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            <span class="nav-text">Upload Dataset</span>
+
+        </a>
+
+
+        <a href="{% url 'dataset_list' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'dataset_list' or request.resolver_match.url_name == 'dataset_preview' or request.resolver_match.url_name == 'dataset_mapping' or request.resolver_match.url_name == 'dataset_clean' or request.resolver_match.url_name == 'dataset_clean_save' %}active{% endif %}">
+
+            <i class="fa-solid fa-database"></i>
+
+            <span class="nav-text">My Datasets</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span class="nav-text">Dataset History</span>
+
+            <span class="coming-soon">SOON</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- INTELLIGENCE -->
+
+    <div class="sidebar-section">
+
+        <div class="section-label">INTELLIGENCE</div>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            <span class="nav-text">Analytics Dashboard</span>
+
+            <span class="coming-soon">SOON</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <span class="nav-text">Sales Analytics</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span class="nav-text">Customer Analytics</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-box"></i>
+
+            <span class="nav-text">Product Analytics</span>
+
+        </a>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <span class="nav-text">Mahi AI</span>
+
+            <span class="coming-soon">SOON</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- ACCOUNT -->
+
+    <div class="sidebar-bottom">
+
+        <div class="section-label">ACCOUNT</div>
+
+
+        <a href="#"
+           class="nav-link disabled"
+           aria-disabled="true"
+           tabindex="-1">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span class="nav-text">Settings</span>
+
+            <span class="coming-soon">SOON</span>
+
+        </a>
+
+
+        <!-- LOGOUT -->
+
+        <a href="{% url 'logout' %}"
+           class="nav-link logout-link">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span class="nav-text">Logout</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main class="main" id="mainContent">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="icon-button"
+                    id="sidebarToggle"
                     aria-label="Toggle sidebar"
                     aria-controls="sidebar"
-                    aria-expanded="true">
+                    aria-expanded="false">
 
-                    <svg viewBox="0 0 24 24">
-                        <path d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
+                <i class="fa-solid fa-bars"></i>
 
-                </button>
+            </button>
 
-                <h3>
-                    {% block page_heading %}
-                    DataPilot AI
-                    {% endblock %}
-                </h3>
+
+            <div class="page-heading">
+
+                {% block page_heading %}
+                    Dashboard
+                {% endblock %}
 
             </div>
 
-            <div class="topbar-right">
+        </div>
 
-                <button
-                    class="theme-toggle"
+
+        <div class="topbar-right">
+
+            <!-- THEME TOGGLE -->
+
+            <button class="icon-button"
                     id="themeToggle"
-                    type="button"
-                    aria-label="Switch to dark mode"
-                    title="Toggle Dark/Light Mode">
+                    aria-label="Toggle theme">
 
-                    <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
 
-                </button>
+            </button>
+
+
+            <!-- USER PROFILE -->
+
+            <div class="topbar-user">
+
+                <div class="user-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+
+                <div class="user-info">
+
+                    <strong>{{ user.username }}</strong>
+
+                    <small>Business Account</small>
+
+                </div>
 
             </div>
 
-        </header>
+        </div>
 
-        <section class="page-content">
+    </header>
 
-            {% block content %}
-            {% endblock %}
 
-        </section>
 
-    </main>
+    <!-- PAGE CONTENT -->
 
-    <!-- JAVASCRIPT -->
+    <section class="page-content">
 
-    <script>
+        {% block content %}
+        {% endblock %}
 
-        /* =========================================
-           ELEMENTS
-        ========================================= */
+    </section>
 
-        const sidebar = document.getElementById("sidebar");
-        const main = document.getElementById("main");
+</main>
 
-        const menuToggle = document.getElementById("menuToggle");
-        const sidebarOverlay = document.getElementById("sidebarOverlay");
 
-        const themeToggle = document.getElementById("themeToggle");
-        const themeIcon = document.getElementById("themeIcon");
+{% else %}
 
-        const mobileBreakpoint = 768;
+    {% block auth_content %}
+    {% endblock %}
 
-        function isMobile() {
-            return window.innerWidth <= mobileBreakpoint;
-        }
+{% endif %}
 
-        /* =========================================
-           SIDEBAR FUNCTIONS
-        ========================================= */
 
-        function openMobileSidebar() {
-            sidebar.classList.add("mobile-visible");
-            sidebarOverlay.classList.add("visible");
 
-            menuToggle.setAttribute("aria-expanded", "true");
-        }
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
 
-        function closeMobileSidebar() {
-            sidebar.classList.remove("mobile-visible");
-            sidebarOverlay.classList.remove("visible");
+<script>
 
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
+document.addEventListener("DOMContentLoaded", function () {
 
-        function toggleDesktopSidebar() {
+    const sidebar = document.getElementById("sidebar");
 
-            sidebar.classList.toggle("hidden");
+    const mainContent = document.getElementById("mainContent");
 
-            const isHidden = sidebar.classList.contains("hidden");
+    const sidebarToggle = document.getElementById("sidebarToggle");
 
-            main.classList.toggle("expanded", isHidden);
+    const overlay = document.getElementById("mobileOverlay");
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(!isHidden)
+    const themeToggle = document.getElementById("themeToggle");
+
+    const themeIcon = document.getElementById("themeIcon");
+
+
+    /* =====================================
+       SIDEBAR INITIAL STATE
+    ===================================== */
+
+    if (sidebar && mainContent && sidebarToggle) {
+
+        let savedSidebar = null;
+
+        try {
+            savedSidebar = localStorage.getItem(
+                "datapilotSidebarCollapsed"
             );
+        } catch (error) {
+            savedSidebar = null;
         }
 
-        menuToggle.addEventListener("click", function () {
 
-            if (isMobile()) {
+        if (window.innerWidth > 900 && savedSidebar === "true") {
 
-                if (sidebar.classList.contains("mobile-visible")) {
-                    closeMobileSidebar();
-                } else {
-                    openMobileSidebar();
+            sidebar.classList.add("collapsed");
+
+            mainContent.classList.add("expanded");
+
+        }
+
+
+        /* SIDEBAR TOGGLE */
+
+        sidebarToggle.addEventListener("click", function () {
+
+            if (window.innerWidth <= 900) {
+
+                const isOpen =
+                    sidebar.classList.toggle("mobile-visible");
+
+                if (overlay) {
+                    overlay.classList.toggle("active", isOpen);
                 }
+
+                sidebarToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
 
             } else {
 
-                toggleDesktopSidebar();
+                sidebar.classList.toggle("collapsed");
+
+                mainContent.classList.toggle("expanded");
+
+                try {
+
+                    localStorage.setItem(
+                        "datapilotSidebarCollapsed",
+                        sidebar.classList.contains("collapsed")
+                    );
+
+                } catch (error) {
+                    // Storage unavailable; sidebar still works.
+                }
 
             }
 
         });
 
-        sidebarOverlay.addEventListener("click", closeMobileSidebar);
 
-        /* Close sidebar using Escape key */
+        /* CLOSE MOBILE SIDEBAR */
+
+        function closeMobileSidebar() {
+
+            if (!sidebar || !overlay) return;
+
+            sidebar.classList.remove("mobile-visible");
+
+            overlay.classList.remove("active");
+
+            sidebarToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+
+        if (overlay) {
+
+            overlay.addEventListener(
+                "click",
+                closeMobileSidebar
+            );
+
+        }
+
+
+        /* ESCAPE KEY */
 
         document.addEventListener("keydown", function (event) {
 
-            if (
-                event.key === "Escape" &&
-                sidebar.classList.contains("mobile-visible")
-            ) {
+            if (event.key === "Escape") {
+
                 closeMobileSidebar();
-                menuToggle.focus();
+
             }
 
         });
 
-        /* Handle screen resizing */
 
-        let previousMobileState = isMobile();
+        /* RESPONSIVE RESIZE */
 
         window.addEventListener("resize", function () {
 
-            const currentMobileState = isMobile();
+            if (window.innerWidth > 900) {
 
-            if (currentMobileState !== previousMobileState) {
+                closeMobileSidebar();
 
-                sidebar.classList.remove("mobile-visible");
-                sidebarOverlay.classList.remove("visible");
+            } else {
 
-                sidebar.classList.remove("hidden");
-                main.classList.remove("expanded");
+                sidebar.classList.remove("collapsed");
 
-                menuToggle.setAttribute("aria-expanded", "true");
+                mainContent.classList.remove("expanded");
 
-                previousMobileState = currentMobileState;
             }
 
         });
 
-        /* Close mobile sidebar after navigation */
 
-        sidebar.querySelectorAll("nav a").forEach(function (link) {
+        /* SIDEBAR TOOLTIP SUPPORT */
 
-            link.addEventListener("click", function () {
+        function updateSidebarTooltips() {
 
-                if (isMobile()) {
-                    closeMobileSidebar();
+            if (!sidebar) return;
+
+            const isCollapsed =
+                sidebar.classList.contains("collapsed") &&
+                window.innerWidth > 900;
+
+
+            sidebar.querySelectorAll(".nav-link").forEach(function (link) {
+
+                const text = link.querySelector(".nav-text");
+
+                if (isCollapsed && text) {
+
+                    link.setAttribute(
+                        "title",
+                        text.textContent.trim()
+                    );
+
+                } else {
+
+                    link.removeAttribute("title");
+
                 }
 
             });
 
+        }
+
+
+        updateSidebarTooltips();
+
+
+        const sidebarObserver = new MutationObserver(function () {
+
+            updateSidebarTooltips();
+
         });
 
-        /* =========================================
-           THEME FUNCTIONS
-        ========================================= */
 
-        const sunIcon = `
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
-            M17.65 17.65l1.42 1.42M2 12h2M20 12h2
-            M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
-        `;
+        sidebarObserver.observe(sidebar, {
 
-        const moonIcon = `
-            <path d="M21 12.79A9 9 0 1 1 11.21 3
-            7 7 0 0 0 21 12.79z"></path>
-        `;
+            attributes: true,
 
-        function updateThemeIcon(theme) {
+            attributeFilter: ["class"]
 
-            if (theme === "dark") {
+        });
 
-                themeIcon.innerHTML = sunIcon;
 
-                themeToggle.setAttribute(
-                    "aria-label",
-                    "Switch to light mode"
-                );
+        /* UPDATE TOOLTIPS ON RESIZE */
 
-                themeToggle.setAttribute(
-                    "title",
-                    "Switch to Light Mode"
-                );
+        window.addEventListener("resize", updateSidebarTooltips);
 
-            } else {
+    }
 
-                themeIcon.innerHTML = moonIcon;
 
-                themeToggle.setAttribute(
-                    "aria-label",
-                    "Switch to dark mode"
-                );
 
-                themeToggle.setAttribute(
-                    "title",
-                    "Switch to Dark Mode"
-                );
+    /* =====================================
+       THEME MANAGEMENT
+    ===================================== */
 
-            }
+    function updateThemeIcon() {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+
+        if (themeIcon) {
+
+            themeIcon.className =
+                currentTheme === "dark"
+                    ? "fa-solid fa-sun"
+                    : "fa-solid fa-moon";
 
         }
 
-        function applyTheme(theme) {
+        if (themeToggle) {
 
-            const validTheme = theme === "dark" ? "dark" : "light";
-
-            document.documentElement.setAttribute(
-                "data-theme",
-                validTheme
+            themeToggle.setAttribute(
+                "aria-label",
+                currentTheme === "dark"
+                    ? "Switch to light theme"
+                    : "Switch to dark theme"
             );
 
-            try {
-                localStorage.setItem("datapilotTheme", validTheme);
-            } catch (error) {
-                console.warn("Theme preference could not be saved.");
-            }
-
-            updateThemeIcon(validTheme);
-
         }
+
+    }
+
+
+    updateThemeIcon();
+
+
+    if (themeToggle) {
 
         themeToggle.addEventListener("click", function () {
 
             const currentTheme =
                 document.documentElement.getAttribute("data-theme");
 
-            const newTheme =
-                currentTheme === "dark" ? "light" : "dark";
 
-            applyTheme(newTheme);
+            const newTheme =
+                currentTheme === "dark"
+                    ? "light"
+                    : "dark";
+
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                newTheme
+            );
+
+
+            try {
+
+                localStorage.setItem(
+                    "datapilotTheme",
+                    newTheme
+                );
+
+            } catch (error) {
+                // Theme still works for current page.
+            }
+
+
+            updateThemeIcon();
 
         });
 
-        /* Initialize saved theme */
+    }
 
-        updateThemeIcon(
-            document.documentElement.getAttribute("data-theme") || "light"
-        );
 
-    </script>
 
-    {% block extra_js %}{% endblock %}
+    /* =====================================
+       CLOSE SIDEBAR AFTER NAVIGATION
+    ===================================== */
+
+    document.querySelectorAll(
+        ".sidebar .nav-link:not(.disabled)"
+    ).forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            if (window.innerWidth <= 900) {
+
+                const sidebarElement =
+                    document.getElementById("sidebar");
+
+                const overlayElement =
+                    document.getElementById("mobileOverlay");
+
+
+                if (sidebarElement) {
+
+                    sidebarElement.classList.remove(
+                        "mobile-visible"
+                    );
+
+                }
+
+
+                if (overlayElement) {
+
+                    overlayElement.classList.remove("active");
+
+                }
+
+
+                if (sidebarToggle) {
+
+                    sidebarToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                }
+
+            }
+
+        });
+
+    });
+
+
+
+    /* =====================================
+       PAGE LOAD
+    ===================================== */
+
+    document.body.classList.add("page-loaded");
+
+
+});
+
+</script>
+
+
+{% block extra_js %}{% endblock %}
 
 </body>
 </html>

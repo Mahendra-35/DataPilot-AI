@@ -47,3 +47,5 @@ class BusinessRegistrationForm(forms.ModelForm):
                 'rows': 3
             }),
         }
+class BusinessProfileForm(BusinessRegistrationForm):
+    pass

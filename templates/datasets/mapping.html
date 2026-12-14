@@ -1,5 +1,6 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -7,283 +8,622 @@
 
     <title>Column Mapping | DataPilot AI</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
+        :root {
+            --orange: #F58A19;
+            --orange-light: #FFF2E3;
+            --orange-gradient: linear-gradient(135deg, #F58A19, #FFAC4A);
+
+            --purple: #853BD1;
+            --purple-light: #F3EAFE;
+            --purple-gradient: linear-gradient(135deg, #853BD1, #A56AE8);
+
+            --page-bg: #EDF3FB;
+            --card-bg: #FFFFFF;
+            --surface-bg: #F8FAFD;
+
+            --text: #263247;
+            --heading: #172337;
+            --muted: #7B8799;
+            --border: #E0E6EF;
+
+            --success-bg: #DCFCE7;
+            --success-text: #166534;
+
+            --danger-bg: #FEF2F2;
+            --danger-text: #B91C1C;
+
+            --warning-bg: #FEF3C7;
+            --warning-text: #92400E;
+
+            --shadow: 0 8px 28px rgba(35, 48, 70, 0.055);
+            --shadow-hover: 0 15px 35px rgba(35, 48, 70, 0.10);
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #101827;
+            --card-bg: #192437;
+            --surface-bg: #202E43;
+
+            --text: #DCE5F2;
+            --heading: #F0F4FA;
+            --muted: #A3AEC0;
+            --border: #2C394D;
+
+            --orange-light: #392B20;
+            --purple-light: #302442;
+
+            --success-bg: #173D2B;
+            --success-text: #86EFAC;
+
+            --danger-bg: #42232A;
+            --danger-text: #FCA5A5;
+
+            --warning-bg: #40351C;
+            --warning-text: #FCD34D;
+
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.24);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #F1F5F9;
-            color: #1E293B;
+            background: var(--page-bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .3s ease, color .3s ease;
         }
 
+        /* ================= NAVBAR ================= */
+
         .navbar {
-            background: #FFFFFF;
-            padding: 18px 5%;
+            background: var(--card-bg);
+            padding: 17px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #E2E8F0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+            animation: slideDown .65s ease both;
         }
 
         .logo {
             font-size: 23px;
-            font-weight: 750;
-            color: #2563EB;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            color: var(--orange);
         }
 
         .logo span {
-            color: #0D9488;
+            color: var(--purple);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
 
         .back-btn {
             text-decoration: none;
-            color: #2563EB;
-            font-weight: 600;
-            font-size: 14px;
+            color: var(--purple);
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: .25s ease;
         }
+
+        .back-btn:hover {
+            color: var(--orange);
+            transform: translateX(-4px);
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--surface-bg);
+            color: var(--text);
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--orange);
+            transform: rotate(12deg);
+        }
+
+        /* ================= MAIN CONTAINER ================= */
 
         .container {
             max-width: 1050px;
             margin: 40px auto;
-            padding: 0 20px;
+            padding: 0 20px 40px;
         }
 
+        /* ================= PAGE HEADER ================= */
+
         .page-header {
-            margin-bottom: 25px;
+            margin-bottom: 27px;
+            animation: slideUp .7s ease both;
+        }
+
+        .page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            background: var(--purple-light);
+            color: var(--purple);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin-bottom: 14px;
         }
 
         .page-header h1 {
-            font-size: 28px;
-            color: #0F172A;
-            margin-bottom: 8px;
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--heading);
+            margin-bottom: 9px;
+            letter-spacing: -.7px;
         }
 
         .page-header p {
-            color: #64748B;
+            color: var(--muted);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
+            max-width: 680px;
         }
+
+        /* ================= CARDS ================= */
 
         .card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 17px;
             padding: 28px;
+            margin-bottom: 23px;
+            box-shadow: var(--shadow);
+            transition:
+                background .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease,
+                transform .3s ease;
+
+            animation: slideUp .7s ease both;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .dataset-card {
+            animation-delay: .12s;
+        }
+
+        .mapping-card {
+            animation-delay: .24s;
+        }
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             margin-bottom: 22px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
-        .dataset-info {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
         }
 
-        .info-item {
-            background: #F8FAFC;
-            padding: 16px;
-            border-radius: 9px;
+        .section-icon.orange {
+            color: var(--orange);
+            background: var(--orange-light);
         }
 
-        .info-label {
-            color: #64748B;
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .info-value {
-            color: #0F172A;
-            font-size: 15px;
-            font-weight: 650;
-            word-break: break-word;
+        .section-icon.purple {
+            color: var(--purple);
+            background: var(--purple-light);
         }
 
         .section-title {
             font-size: 19px;
-            font-weight: 700;
-            color: #0F172A;
-            margin-bottom: 8px;
+            font-weight: 800;
+            color: var(--heading);
         }
 
         .section-description {
             font-size: 13px;
-            color: #64748B;
-            line-height: 1.6;
+            color: var(--muted);
+            line-height: 1.7;
             margin-bottom: 22px;
         }
 
-        .notice {
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-left: 4px solid #2563EB;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-            font-size: 13px;
-            line-height: 1.6;
-            color: #1E40AF;
+        /* ================= DATASET INFORMATION ================= */
+
+        .dataset-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
         }
+
+        .info-item {
+            background: var(--surface-bg);
+            border: 1px solid var(--border);
+            padding: 17px;
+            border-radius: 12px;
+            transition: .3s ease;
+            animation: slideUp .6s ease both;
+        }
+
+        .info-item:nth-child(1) { animation-delay: .2s; }
+        .info-item:nth-child(2) { animation-delay: .28s; }
+        .info-item:nth-child(3) { animation-delay: .36s; }
+        .info-item:nth-child(4) { animation-delay: .44s; }
+
+        .info-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--orange);
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .info-value {
+            color: var(--heading);
+            font-size: 15px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        /* ================= NOTICE ================= */
+
+        .notice {
+            background: var(--orange-light);
+            border: 1px solid rgba(245, 138, 25, .25);
+            border-left: 4px solid var(--orange);
+            padding: 16px;
+            border-radius: 11px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .notice i {
+            color: var(--orange);
+            font-size: 17px;
+            margin-top: 2px;
+        }
+
+        .notice strong {
+            color: var(--heading);
+        }
+
+        /* ================= MAPPING GRID ================= */
 
         .mapping-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 23px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
+            animation: slideUp .55s ease both;
         }
 
+        .form-group:nth-child(1) { animation-delay: .05s; }
+        .form-group:nth-child(2) { animation-delay: .10s; }
+        .form-group:nth-child(3) { animation-delay: .15s; }
+        .form-group:nth-child(4) { animation-delay: .20s; }
+        .form-group:nth-child(5) { animation-delay: .25s; }
+        .form-group:nth-child(6) { animation-delay: .30s; }
+        .form-group:nth-child(7) { animation-delay: .35s; }
+        .form-group:nth-child(8) { animation-delay: .40s; }
+        .form-group:nth-child(9) { animation-delay: .45s; }
+
         .form-group label {
-            font-size: 14px;
-            font-weight: 650;
-            color: #334155;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
         }
 
         .required {
-            color: #DC2626;
+            color: #EF4444;
+            margin-left: 3px;
         }
 
         .optional {
-            color: #64748B;
-            font-size: 11px;
-            font-weight: 500;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 4px;
         }
 
-        .form-control {
+        /* Django-generated form controls */
+
+        .form-control,
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
             width: 100%;
             padding: 12px 13px;
-            border: 1px solid #CBD5E1;
-            border-radius: 8px;
-            background: #FFFFFF;
-            color: #1E293B;
-            font-size: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-bg);
+            color: var(--text);
+            font-size: 13px;
             outline: none;
-            transition: 0.2s;
+            transition: .25s ease;
         }
 
-        .form-control:focus {
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--purple);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 4px rgba(133, 59, 209, .10);
+        }
+
+        .form-group select:hover,
+        .form-group input:hover,
+        .form-group textarea:hover {
+            border-color: var(--orange);
         }
 
         .help-text {
             font-size: 11px;
-            color: #64748B;
+            color: var(--muted);
+            line-height: 1.5;
         }
 
         .error-message {
-            color: #DC2626;
-            font-size: 12px;
+            color: #EF4444;
+            font-size: 11px;
+            font-weight: 600;
         }
 
+        /* ================= FORM ERRORS ================= */
+
         .form-errors {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #B91C1C;
-            padding: 13px;
-            border-radius: 8px;
+            background: var(--danger-bg);
+            border: 1px solid rgba(239, 68, 68, .25);
+            color: var(--danger-text);
+            padding: 14px;
+            border-radius: 10px;
             margin-bottom: 20px;
             font-size: 13px;
+            animation: shake .4s ease;
         }
+
+        .form-errors ul {
+            padding-left: 18px;
+        }
+
+        /* ================= MESSAGES ================= */
+
+        .messages {
+            margin-bottom: 20px;
+            animation: slideUp .6s ease both;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid rgba(34, 197, 94, .25);
+        }
+
+        .message.error {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid rgba(239, 68, 68, .25);
+        }
+
+        .message.warning {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            border: 1px solid rgba(245, 158, 11, .25);
+        }
+
+        /* ================= BUTTONS ================= */
 
         .button-group {
             display: flex;
             justify-content: flex-end;
             gap: 12px;
-            margin-top: 28px;
+            margin-top: 30px;
             flex-wrap: wrap;
         }
 
         .btn {
             padding: 12px 22px;
-            border-radius: 8px;
+            border-radius: 10px;
             text-decoration: none;
             border: none;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 650;
-            transition: 0.2s;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: .25s ease;
         }
 
         .btn-primary {
-            background: #2563EB;
+            background: var(--orange-gradient);
             color: #FFFFFF;
+            box-shadow: 0 5px 15px rgba(245, 138, 25, .20);
         }
 
         .btn-primary:hover {
-            background: #1D4ED8;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(245, 138, 25, .28);
+        }
+
+        .btn-primary:active {
+            transform: scale(.97);
         }
 
         .btn-secondary {
-            background: #F1F5F9;
-            color: #334155;
-            border: 1px solid #CBD5E1;
+            background: var(--surface-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
         }
 
         .btn-secondary:hover {
-            background: #E2E8F0;
+            border-color: var(--purple);
+            color: var(--purple);
+            transform: translateY(-2px);
         }
+
+        .btn:focus-visible,
+        .theme-toggle:focus-visible,
+        .back-btn:focus-visible {
+            outline: 3px solid rgba(133, 59, 209, .35);
+            outline-offset: 3px;
+        }
+
+        /* ================= FOOTER ================= */
 
         .footer-note {
             text-align: center;
-            color: #64748B;
-            font-size: 12px;
-            margin-top: 20px;
-            line-height: 1.6;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 23px;
+            line-height: 1.7;
         }
 
-        .messages {
-            margin-bottom: 20px;
+        .footer-note i {
+            color: var(--purple);
+            margin-right: 5px;
         }
 
-        .message {
-            padding: 13px 16px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            font-size: 13px;
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .message.success {
-            background: #DCFCE7;
-            color: #166534;
-            border: 1px solid #BBF7D0;
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .message.error {
-            background: #FEF2F2;
-            color: #B91C1C;
-            border: 1px solid #FECACA;
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
         }
 
-        .message.warning {
-            background: #FEF3C7;
-            color: #92400E;
-            border: 1px solid #FDE68A;
-        }
+        /* ================= RESPONSIVE ================= */
 
         @media(max-width: 650px) {
 
             .navbar {
-                padding: 15px 20px;
+                padding: 15px 18px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-right {
+                gap: 12px;
+            }
+
+            .back-btn {
+                font-size: 12px;
             }
 
             .container {
-                margin-top: 25px;
+                margin-top: 27px;
+                padding: 0 15px 30px;
             }
 
             .page-header h1 {
-                font-size: 23px;
+                font-size: 24px;
+            }
+
+            .page-header p {
+                font-size: 13px;
             }
 
             .card {
                 padding: 20px;
+                border-radius: 14px;
             }
 
             .mapping-grid,
@@ -292,12 +632,51 @@
             }
 
             .button-group {
-                flex-direction: column;
+                flex-direction: column-reverse;
             }
 
             .btn {
                 width: 100%;
-                text-align: center;
+            }
+        }
+
+        @media(max-width: 380px) {
+
+            .navbar {
+                padding: 13px 12px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-btn {
+                font-size: 11px;
+                gap: 5px;
+            }
+
+            .theme-toggle {
+                width: 34px;
+                height: 34px;
+            }
+
+            .container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+        }
+
+        /* ================= REDUCED MOTION ================= */
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -306,32 +685,61 @@
 
 <body>
 
+    <!-- ================= NAVBAR ================= -->
+
     <nav class="navbar">
 
         <div class="logo">
             DataPilot <span>AI</span>
         </div>
 
-        <a href="{% url 'dataset_preview' dataset.id %}" class="back-btn">
-            ← Back to Preview
-        </a>
+        <div class="nav-right">
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle dark mode"
+                title="Toggle theme"
+            >
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+
+            <a href="{% url 'dataset_preview' dataset.id %}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Preview
+            </a>
+
+        </div>
 
     </nav>
 
 
+    <!-- ================= MAIN CONTENT ================= -->
+
     <main class="container">
 
+        <!-- PAGE HEADER -->
+
         <div class="page-header">
+
+            <div class="page-label">
+                <i class="fa-solid fa-sliders"></i>
+                DATASET CONFIGURATION
+            </div>
 
             <h1>Business Column Mapping</h1>
 
             <p>
                 Connect your uploaded dataset columns with the business
                 fields required by DataPilot AI for accurate analytics.
+                Configure the correct mapping to generate meaningful insights.
             </p>
 
         </div>
 
+
+        <!-- DJANGO MESSAGES -->
 
         {% if messages %}
 
@@ -350,17 +758,31 @@
         {% endif %}
 
 
-        <section class="card">
+        <!-- DATASET INFORMATION -->
 
-            <h2 class="section-title">
-                Dataset Information
-            </h2>
+        <section class="card dataset-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon orange">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <div>
+                    <h2 class="section-title">
+                        Dataset Information
+                    </h2>
+                </div>
+
+            </div>
+
 
             <div class="dataset-info">
 
                 <div class="info-item">
 
                     <div class="info-label">
+                        <i class="fa-solid fa-file-lines"></i>
                         Dataset Name
                     </div>
 
@@ -374,6 +796,7 @@
                 <div class="info-item">
 
                     <div class="info-label">
+                        <i class="fa-solid fa-file-circle-check"></i>
                         File Type
                     </div>
 
@@ -387,6 +810,7 @@
                 <div class="info-item">
 
                     <div class="info-label">
+                        <i class="fa-solid fa-table-list"></i>
                         Total Rows
                     </div>
 
@@ -400,6 +824,7 @@
                 <div class="info-item">
 
                     <div class="info-label">
+                        <i class="fa-solid fa-table-columns"></i>
                         Available Columns
                     </div>
 
@@ -414,11 +839,24 @@
         </section>
 
 
-        <section class="card">
+        <!-- COLUMN MAPPING FORM -->
 
-            <h2 class="section-title">
-                Configure Column Mapping
-            </h2>
+        <section class="card mapping-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon purple">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+
+                <div>
+                    <h2 class="section-title">
+                        Configure Column Mapping
+                    </h2>
+                </div>
+
+            </div>
+
 
             <p class="section-description">
                 Select the corresponding dataset column for each
@@ -427,18 +865,28 @@
             </p>
 
 
+            <!-- IMPORTANT NOTICE -->
+
             <div class="notice">
 
-                <strong>Important:</strong>
+                <i class="fa-solid fa-circle-info"></i>
 
-                Revenue is a required field for business analytics.
-                Date, Quantity, Customer, Product and Category fields
-                are optional at this stage.
+                <div>
 
-                Select the correct columns before saving.
+                    <strong>Important:</strong>
+
+                    Revenue is a required field for business analytics.
+                    Date, Quantity, Customer, Product and Category fields
+                    are optional at this stage.
+
+                    Select the correct columns before saving.
+
+                </div>
 
             </div>
 
+
+            <!-- FORM -->
 
             <form method="POST">
 
@@ -448,6 +896,11 @@
                 {% if form.non_field_errors %}
 
                 <div class="form-errors">
+
+                    <strong>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Please correct the following errors:
+                    </strong>
 
                     {{ form.non_field_errors }}
 
@@ -487,6 +940,7 @@
                         {% for error in field.errors %}
 
                         <span class="error-message">
+                            <i class="fa-solid fa-circle-exclamation"></i>
                             {{ error }}
                         </span>
 
@@ -498,54 +952,63 @@
                         {% if field.name == 'revenue' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-chart-line"></i>
                             Required for sales and revenue analytics.
                         </span>
 
                         {% elif field.name == 'date' %}
 
                         <span class="help-text">
+                            <i class="fa-regular fa-calendar"></i>
                             Used for daily, monthly and yearly trends.
                         </span>
 
                         {% elif field.name == 'quantity' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-boxes-stacked"></i>
                             Used for quantity and product performance.
                         </span>
 
                         {% elif field.name == 'customer_id' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-id-card"></i>
                             Used for customer identification and repeat purchases.
                         </span>
 
                         {% elif field.name == 'customer_name' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-users"></i>
                             Used for customer-level analysis.
                         </span>
 
                         {% elif field.name == 'product_id' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-barcode"></i>
                             Used for product identification.
                         </span>
 
                         {% elif field.name == 'product_name' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-box"></i>
                             Used for product performance analysis.
                         </span>
 
                         {% elif field.name == 'category' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-layer-group"></i>
                             Used for category-wise analysis.
                         </span>
 
                         {% elif field.name == 'order_id' %}
 
                         <span class="help-text">
+                            <i class="fa-solid fa-receipt"></i>
                             Used for transaction and order analysis.
                         </span>
 
@@ -558,12 +1021,15 @@
                 </div>
 
 
+                <!-- ACTION BUTTONS -->
+
                 <div class="button-group">
 
                     <a
                         href="{% url 'dataset_preview' dataset.id %}"
                         class="btn btn-secondary"
                     >
+                        <i class="fa-solid fa-xmark"></i>
                         Cancel
                     </a>
 
@@ -571,8 +1037,11 @@
                     <button
                         type="submit"
                         class="btn btn-primary"
+                        id="saveMappingBtn"
                     >
-                        Save Column Mapping →
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Column Mapping
+                        <i class="fa-solid fa-arrow-right"></i>
                     </button>
 
                 </div>
@@ -582,6 +1051,8 @@
 
             <p class="footer-note">
 
+                <i class="fa-solid fa-shield-halved"></i>
+
                 Your column mappings will be saved with this dataset.
                 You can update them whenever required.
 
@@ -590,6 +1061,92 @@
         </section>
 
     </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* ================= THEME MANAGEMENT ================= */
+
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            if (theme === "dark") {
+
+                themeIcon.className = "fa-solid fa-sun";
+
+            } else {
+
+                themeIcon.className = "fa-solid fa-moon";
+
+            }
+
+            try {
+                localStorage.setItem("datapilotTheme", theme);
+            } catch (error) {
+                // Theme still works for the current page.
+            }
+        }
+
+
+        let savedTheme = "light";
+
+        try {
+
+            savedTheme = localStorage.getItem("datapilotTheme") || "light";
+
+        } catch (error) {
+
+            savedTheme = "light";
+
+        }
+
+        applyTheme(savedTheme);
+
+
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            applyTheme(currentTheme === "dark" ? "light" : "dark");
+
+        });
+
+
+        /* ================= FORM SUBMISSION ================= */
+
+        const mappingForm = document.querySelector("form");
+        const saveMappingBtn = document.getElementById("saveMappingBtn");
+
+        if (mappingForm && saveMappingBtn) {
+
+            mappingForm.addEventListener("submit", function () {
+
+                if (!mappingForm.checkValidity()) {
+                    return;
+                }
+
+                saveMappingBtn.disabled = true;
+
+                saveMappingBtn.innerHTML = `
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Saving Mapping...
+                `;
+
+                saveMappingBtn.style.opacity = "0.75";
+                saveMappingBtn.style.cursor = "not-allowed";
+
+            });
+
+        }
+
+    </script>
 
 </body>
 

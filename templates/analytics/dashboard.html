@@ -15,6 +15,8 @@
     --analytics-primary: #2563EB;
     --analytics-teal: #0D9488;
     --analytics-shadow: 0 4px 12px rgba(30,64,175,.06);
+    --analytics-purple: #8B5CF6;
+    --analytics-orange: #F59E0B;
 }
 
 html[data-theme="dark"] {
@@ -28,6 +30,8 @@ html[data-theme="dark"] {
     --analytics-primary: #60A5FA;
     --analytics-teal: #2DD4BF;
     --analytics-shadow: 0 4px 12px rgba(0,0,0,.18);
+    --analytics-purple: #A78BFA;
+    --analytics-orange: #FBBF24;
 }
 
 .analytics-container {
@@ -35,6 +39,12 @@ html[data-theme="dark"] {
     margin: auto;
     padding: 30px;
     color: var(--analytics-text);
+    animation: pageEnter .65s ease both;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .analytics-header {
@@ -44,62 +54,81 @@ html[data-theme="dark"] {
     gap: 20px;
     flex-wrap: wrap;
     margin-bottom: 32px;
+    animation: slideFromLeft .7s ease both;
+}
+
+@keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 .header-content h1 {
     font-size: 29px;
     color: var(--analytics-heading);
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -.6px;
 }
 
 .header-content p {
     color: var(--analytics-muted);
     margin-top: 8px;
     font-size: 14px;
+    line-height: 1.6;
 }
 
 .dataset-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     background: var(--analytics-soft);
     color: var(--analytics-primary);
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: 20px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     margin-top: 12px;
     overflow-wrap: anywhere;
+    border: 1px solid var(--analytics-border);
 }
 
 .back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     text-decoration: none;
-    background: #1E40AF;
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
     color: #FFFFFF;
-    padding: 11px 19px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: .2s;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 5px 15px rgba(37,99,235,.18);
 }
 
 .back-btn:hover {
-    background: #1E3A8A;
     color: #FFFFFF;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(37,99,235,.3);
 }
 
 .section-heading {
-    margin: 35px 0 18px;
+    margin: 38px 0 19px;
+    padding-left: 14px;
+    border-left: 4px solid var(--analytics-purple);
 }
 
 .section-heading h2 {
     font-size: 21px;
     color: var(--analytics-heading);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .section-heading p {
     font-size: 13px;
     color: var(--analytics-muted);
     margin-top: 6px;
+    line-height: 1.6;
 }
 
 .cards {
@@ -109,18 +138,39 @@ html[data-theme="dark"] {
 }
 
 .card {
+    position: relative;
+    overflow: hidden;
     background: var(--analytics-card);
     padding: 23px;
-    border-radius: 13px;
+    border-radius: 14px;
     border: 1px solid var(--analytics-border);
     border-left: 4px solid #2563EB;
     box-shadow: var(--analytics-shadow);
-    transition: .25s;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease;
     min-width: 0;
 }
 
+.card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    right: -48px;
+    top: -52px;
+    background: rgba(37,99,235,.055);
+    transition: transform .4s ease;
+    pointer-events: none;
+}
+
+.card:hover::after {
+    transform: scale(1.7);
+}
+
 .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-7px);
+    box-shadow: 0 13px 28px rgba(30,64,175,.12);
+    border-color: var(--analytics-primary);
 }
 
 .card:nth-child(2) { border-left-color: #0D9488; }
@@ -130,15 +180,19 @@ html[data-theme="dark"] {
 .card-label {
     color: var(--analytics-muted);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
 }
 
 .card h2 {
     font-size: 26px;
     color: var(--analytics-primary);
-    font-weight: 700;
+    font-weight: 800;
     word-break: break-word;
+    position: relative;
+    z-index: 1;
 }
 
 .card-description {
@@ -146,6 +200,8 @@ html[data-theme="dark"] {
     font-size: 12px;
     margin-top: 10px;
     line-height: 1.5;
+    position: relative;
+    z-index: 1;
 }
 
 .clickable-card {
@@ -159,14 +215,68 @@ html[data-theme="dark"] {
     outline-offset: 3px;
 }
 
+/* SCROLL REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* STAGGERED KPI CARDS */
+
+.cards .card {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: cardSlideUp .65s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.cards .card:nth-child(1) { animation-delay: .08s; }
+.cards .card:nth-child(2) { animation-delay: .16s; }
+.cards .card:nth-child(3) { animation-delay: .24s; }
+.cards .card:nth-child(4) { animation-delay: .32s; }
+.cards .card:nth-child(5) { animation-delay: .40s; }
+.cards .card:nth-child(6) { animation-delay: .48s; }
+.cards .card:nth-child(7) { animation-delay: .56s; }
+.cards .card:nth-child(8) { animation-delay: .64s; }
+
+@keyframes cardSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .panel {
     background: var(--analytics-card);
     padding: 25px;
-    border-radius: 13px;
+    border-radius: 14px;
     border: 1px solid var(--analytics-border);
     margin-top: 23px;
     box-shadow: var(--analytics-shadow);
     min-width: 0;
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.panel:hover {
+    box-shadow: 0 9px 25px rgba(30,64,175,.09);
+    border-color: var(--analytics-primary);
 }
 
 .panel-header {
@@ -181,7 +291,7 @@ html[data-theme="dark"] {
 .panel-header h3 {
     color: var(--analytics-heading);
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .panel-tag {
@@ -190,7 +300,8 @@ html[data-theme="dark"] {
     padding: 6px 11px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
+    border: 1px solid var(--analytics-border);
 }
 
 .chart-container {
@@ -228,26 +339,27 @@ html[data-theme="dark"] {
     padding: 15px;
     background: var(--analytics-soft);
     border: 1px solid var(--analytics-border);
-    border-radius: 9px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: .2s;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .segment-item:hover {
     border-color: var(--analytics-primary);
-    transform: translateX(3px);
+    transform: translateX(6px);
+    box-shadow: 0 5px 15px rgba(37,99,235,.09);
 }
 
 .segment-name {
     color: var(--analytics-text);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .segment-count {
     color: var(--analytics-primary);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-align: right;
 }
 
@@ -261,6 +373,7 @@ html[data-theme="dark"] {
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border-radius: 9px;
 }
 
 table {
@@ -279,7 +392,7 @@ th, td {
 th {
     background: var(--analytics-soft);
     color: var(--analytics-heading);
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
 }
 
@@ -288,7 +401,7 @@ td {
 }
 
 tbody tr {
-    transition: .2s;
+    transition: background .25s ease, transform .25s ease;
 }
 
 tbody tr:hover {
@@ -303,28 +416,32 @@ tbody tr:last-child td {
     cursor: pointer;
 }
 
+.drilldown-row:hover {
+    box-shadow: inset 3px 0 var(--analytics-primary);
+}
+
 .rank-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 27px;
-    height: 27px;
+    width: 29px;
+    height: 29px;
     border-radius: 50%;
     background: var(--analytics-soft);
     color: var(--analytics-primary);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 12px;
 }
 
 .empty {
     color: var(--analytics-muted);
-    padding: 20px;
+    padding: 22px;
     background: var(--analytics-soft);
     border: 1px dashed var(--analytics-border);
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 13px;
     text-align: center;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .error {
@@ -335,6 +452,12 @@ tbody tr:last-child td {
     border-radius: 9px;
     margin-bottom: 22px;
     font-size: 14px;
+    animation: errorEnter .4s ease both;
+}
+
+@keyframes errorEnter {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 html[data-theme="dark"] .error {
@@ -357,13 +480,19 @@ html[data-theme="dark"] .error {
     color: var(--analytics-text);
     font-size: 13px;
     word-break: break-word;
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.mapping-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--analytics-primary);
 }
 
 .mapping-item strong {
     color: var(--analytics-heading);
 }
 
-/* DRILLDOWN */
+/* DRILLDOWN MODAL */
 
 .drilldown-panel {
     display: none;
@@ -373,6 +502,17 @@ html[data-theme="dark"] .error {
     background: rgba(15, 23, 42, .72);
     padding: 25px;
     overflow-y: auto;
+    opacity: 0;
+    backdrop-filter: blur(5px);
+}
+
+.drilldown-panel.modal-open {
+    display: block;
+    animation: modalFadeIn .25s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    to { opacity: 1; }
 }
 
 .drilldown-content {
@@ -384,6 +524,19 @@ html[data-theme="dark"] .error {
     border: 1px solid var(--analytics-border);
     border-radius: 14px;
     box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    transform: translateY(35px) scale(.98);
+    opacity: 0;
+}
+
+.modal-open .drilldown-content {
+    animation: modalSlideIn .4s cubic-bezier(.2,.7,.2,1) .05s forwards;
+}
+
+@keyframes modalSlideIn {
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
 }
 
 .drilldown-header {
@@ -405,9 +558,15 @@ html[data-theme="dark"] .error {
     border: none;
     background: #DC2626;
     color: #FFFFFF;
-    padding: 9px 15px;
+    padding: 10px 16px;
     border-radius: 7px;
     cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.drilldown-close:hover {
+    background: #B91C1C;
+    transform: translateY(-2px);
 }
 
 .drilldown-search {
@@ -419,10 +578,12 @@ html[data-theme="dark"] .error {
     background: var(--analytics-bg);
     color: var(--analytics-text);
     outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .drilldown-search:focus {
     border-color: var(--analytics-primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
 
 .drilldown-info {
@@ -442,11 +603,16 @@ html[data-theme="dark"] .error {
 
 .drilldown-pagination button {
     border: none;
-    background: var(--analytics-primary);
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
     color: #FFFFFF;
-    padding: 9px 16px;
+    padding: 10px 17px;
     border-radius: 7px;
     cursor: pointer;
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.drilldown-pagination button:not(:disabled):hover {
+    transform: translateY(-2px);
 }
 
 .drilldown-pagination button:disabled {
@@ -459,6 +625,8 @@ html[data-theme="dark"] .error {
     padding: 30px;
     color: var(--analytics-muted);
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 1100px) {
     .cards {
@@ -521,11 +689,20 @@ html[data-theme="dark"] .error {
 }
 
 @media(prefers-reduced-motion: reduce) {
-    .card,
-    .segment-item,
-    .back-btn,
-    tbody tr {
-        transition: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .cards .card {
+        opacity: 1;
+        transform: none;
     }
 }
 </style>
@@ -541,16 +718,10 @@ Dataset Analytics
 
 <div class="analytics-container">
 
-    <!-- HEADER -->
-
     <div class="analytics-header">
         <div class="header-content">
             <h1>Analytics Overview</h1>
-
-            <p>
-                Understand your business performance through dataset analytics.
-            </p>
-
+            <p>Understand your business performance through dataset analytics.</p>
             <span class="dataset-badge">
                 Dataset: {{ dataset.name }}
             </span>
@@ -561,64 +732,44 @@ Dataset Analytics
         </a>
     </div>
 
-
-    <!-- ERROR -->
-
     {% if error %}
         <div class="error" role="alert">
             {{ error }}
         </div>
     {% endif %}
 
-
     <!-- SALES ANALYTICS -->
 
-    <div class="section-heading">
+    <div class="section-heading reveal-left">
         <h2>Sales Analytics</h2>
         <p>Overview of revenue, orders and sales performance.</p>
     </div>
 
     <div class="cards">
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="all_records"
-             data-title="All Dataset Records">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="all_records" data-title="All Dataset Records">
             <p class="card-label">Total Records</p>
             <h2>{{ sales.total_rows|default:0 }}</h2>
             <p class="card-description">Total dataset entries</p>
         </div>
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="total_revenue"
-             data-title="Revenue Records">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="total_revenue" data-title="Revenue Records">
             <p class="card-label">Total Revenue</p>
             <h2>₹{{ sales.total_revenue|default:0|floatformat:2 }}</h2>
             <p class="card-description">Overall generated revenue</p>
         </div>
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="total_quantity"
-             data-title="Quantity Records">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="total_quantity" data-title="Quantity Records">
             <p class="card-label">Total Quantity Sold</p>
             <h2>{{ sales.total_quantity|default:0 }}</h2>
             <p class="card-description">Total units sold</p>
         </div>
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="average_order_value"
-             data-title="Order Records">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="average_order_value" data-title="Order Records">
             <p class="card-label">Average Order Value</p>
             <h2>₹{{ sales.average_order_value|default:0|floatformat:2 }}</h2>
             <p class="card-description">Average revenue per order</p>
@@ -626,10 +777,7 @@ Dataset Analytics
 
     </div>
 
-
-    <!-- MONTHLY REVENUE -->
-
-    <div class="panel">
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Monthly Revenue Trend</h3>
             <span class="panel-tag">Sales Performance</span>
@@ -647,24 +795,17 @@ Dataset Analytics
         {% endif %}
     </div>
 
-
     <!-- CUSTOMER ANALYTICS -->
 
-    <div class="section-heading">
+    <div class="section-heading reveal-left">
         <h2>Customer Analytics</h2>
-        <p>
-            Understand customer activity, repeat purchases and revenue contribution.
-        </p>
+        <p>Understand customer activity, repeat purchases and revenue contribution.</p>
     </div>
 
     <div class="cards">
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="total_customers"
-             data-title="All Customers">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="total_customers" data-title="All Customers">
             <p class="card-label">Total Customers</p>
             <h2>{{ customers.total_customers|default:0 }}</h2>
             <p class="card-description">Unique customers identified</p>
@@ -676,12 +817,8 @@ Dataset Analytics
             <p class="card-description">Total recorded orders</p>
         </div>
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="repeat_customers"
-             data-title="Repeat Customers">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="repeat_customers" data-title="Repeat Customers">
             <p class="card-label">Repeat Customers</p>
             <h2>{{ customers.repeat_customers|default:0 }}</h2>
             <p class="card-description">Customers with multiple orders</p>
@@ -689,63 +826,45 @@ Dataset Analytics
 
         <div class="card">
             <p class="card-label">Average Revenue Per Customer</p>
-            <h2>
-                ₹{{ customers.average_revenue_per_customer|default:0|floatformat:2 }}
-            </h2>
+            <h2>₹{{ customers.average_revenue_per_customer|default:0|floatformat:2 }}</h2>
             <p class="card-description">Average customer revenue</p>
         </div>
 
         <div class="card">
             <p class="card-label">One-Time Customers</p>
             <h2>{{ customers.one_time_customers|default:0 }}</h2>
-            <p class="card-description">
-                Customers with one recorded purchase
-            </p>
+            <p class="card-description">Customers with one recorded purchase</p>
         </div>
 
         <div class="card">
             <p class="card-label">Repeat Customer Rate</p>
-            <h2>
-                {{ customers.retention_rate|default:0|floatformat:2 }}%
-            </h2>
-            <p class="card-description">
-                Share of customers with multiple purchases
-            </p>
+            <h2>{{ customers.retention_rate|default:0|floatformat:2 }}%</h2>
+            <p class="card-description">Share of customers with multiple purchases</p>
         </div>
 
         <div class="card">
             <p class="card-label">Average Orders Per Customer</p>
-            <h2>
-                {{ customers.average_orders_per_customer|default:0|floatformat:2 }}
-            </h2>
-            <p class="card-description">
-                Average recorded purchases per customer
-            </p>
+            <h2>{{ customers.average_orders_per_customer|default:0|floatformat:2 }}</h2>
+            <p class="card-description">Average recorded purchases per customer</p>
         </div>
 
         <div class="card">
             <p class="card-label">Total Customer Revenue</p>
-            <h2>
-                ₹{{ customers.total_customer_revenue|default:0|floatformat:2 }}
-            </h2>
-            <p class="card-description">
-                Revenue from identified customers
-            </p>
+            <h2>₹{{ customers.total_customer_revenue|default:0|floatformat:2 }}</h2>
+            <p class="card-description">Revenue from identified customers</p>
         </div>
 
     </div>
 
-
     <!-- CUSTOMER SEGMENTATION -->
 
-    <div class="panel">
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Customer Segmentation</h3>
             <span class="panel-tag">Customer Groups</span>
         </div>
 
         {% if customers.customer_segments %}
-
             <div class="segmentation-layout">
 
                 <div class="segmentation-chart">
@@ -753,12 +872,8 @@ Dataset Analytics
                 </div>
 
                 <div class="segment-list">
-
                     {% for segment in customers.customer_segments %}
-
-                        <div class="segment-item"
-                             role="button"
-                             tabindex="0"
+                        <div class="segment-item" role="button" tabindex="0"
                              data-segment="{{ segment.segment }}">
 
                             <div class="segment-name">
@@ -767,42 +882,33 @@ Dataset Analytics
 
                             <div class="segment-count">
                                 {{ segment.count }} Customers
-
                                 <span class="segment-percentage">
                                     {{ segment.percentage|floatformat:2 }}%
                                 </span>
                             </div>
 
                         </div>
-
                     {% endfor %}
-
                 </div>
 
             </div>
-
         {% else %}
-
             <p class="empty">
                 Customer segmentation is unavailable.
                 A valid customer identifier column is required.
             </p>
-
         {% endif %}
     </div>
 
-
     <!-- TOP CUSTOMERS -->
 
-    <div class="panel">
-
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Top 10 Customers by Revenue</h3>
             <span class="panel-tag">Customer Performance</span>
         </div>
 
         {% if customers.top_customers %}
-
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -815,51 +921,31 @@ Dataset Analytics
                     </thead>
 
                     <tbody>
-
                         {% for customer in customers.top_customers %}
-
-                            <tr class="drilldown-row"
-                                tabindex="0"
-                                role="button"
+                            <tr class="drilldown-row" tabindex="0" role="button"
                                 data-drilldown="top_customers"
                                 data-value="{{ customer.customer_id }}">
 
                                 <td>
-                                    <span class="rank-badge">
-                                        {{ forloop.counter }}
-                                    </span>
+                                    <span class="rank-badge">{{ forloop.counter }}</span>
                                 </td>
-
                                 <td>{{ customer.customer_name }}</td>
-
                                 <td>{{ customer.customer_id }}</td>
-
-                                <td>
-                                    ₹{{ customer.revenue|floatformat:2 }}
-                                </td>
+                                <td>₹{{ customer.revenue|floatformat:2 }}</td>
 
                             </tr>
-
                         {% endfor %}
-
                     </tbody>
                 </table>
             </div>
-
         {% else %}
-
-            <p class="empty">
-                Customer revenue data is unavailable.
-            </p>
-
+            <p class="empty">Customer revenue data is unavailable.</p>
         {% endif %}
-
     </div>
-
 
     <!-- PRODUCT ANALYTICS -->
 
-    <div class="section-heading">
+    <div class="section-heading reveal-left">
         <h2>Product Analytics</h2>
         <p>Track product performance and sales quantities.</p>
     </div>
@@ -869,41 +955,27 @@ Dataset Analytics
         <div class="card">
             <p class="card-label">Total Products</p>
             <h2>{{ products.total_products|default:0 }}</h2>
-            <p class="card-description">
-                Unique products identified
-            </p>
+            <p class="card-description">Unique products identified</p>
         </div>
 
-        <div class="card clickable-card"
-             role="button"
-             tabindex="0"
-             data-metric="total_quantity"
-             data-title="Product Quantity Records">
-
+        <div class="card clickable-card" role="button" tabindex="0"
+             data-metric="total_quantity" data-title="Product Quantity Records">
             <p class="card-label">Total Units Sold</p>
             <h2>{{ products.total_units_sold|default:0 }}</h2>
-            <p class="card-description">
-                Total product quantity
-            </p>
+            <p class="card-description">Total product quantity</p>
         </div>
 
     </div>
 
-
-    <!-- TOP PRODUCTS -->
-
-    <div class="panel">
-
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Top Selling Products</h3>
             <span class="panel-tag">Product Performance</span>
         </div>
 
         {% if products.top_products %}
-
             <div class="table-wrapper">
                 <table>
-
                     <thead>
                         <tr>
                             <th>Product Name</th>
@@ -912,49 +984,32 @@ Dataset Analytics
                     </thead>
 
                     <tbody>
-
                         {% for product in products.top_products %}
-
-                            <tr class="drilldown-row"
-                                tabindex="0"
-                                role="button"
+                            <tr class="drilldown-row" tabindex="0" role="button"
                                 data-drilldown="top_products"
                                 data-value="{{ product.product_name }}">
 
                                 <td>{{ product.product_name }}</td>
-
-                                <td>
-                                    ₹{{ product.revenue|floatformat:2 }}
-                                </td>
+                                <td>₹{{ product.revenue|floatformat:2 }}</td>
 
                             </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
             </div>
-
         {% else %}
-
             <p class="empty">
                 Product analytics data is unavailable.
                 A valid product identifier and revenue column may be required.
             </p>
-
         {% endif %}
-
     </div>
-
 
     <!-- CATEGORY ANALYTICS -->
 
-    <div class="section-heading">
+    <div class="section-heading reveal-left">
         <h2>Category Analytics</h2>
-        <p>
-            Understand revenue contribution across different product categories.
-        </p>
+        <p>Understand revenue contribution across different product categories.</p>
     </div>
 
     <div class="cards">
@@ -968,139 +1023,85 @@ Dataset Analytics
         <div class="card">
             <p class="card-label">Top Performing Category</p>
             <h2>{{ categories.top_category|default:"—" }}</h2>
-            <p class="card-description">
-                Category generating highest recorded revenue
-            </p>
+            <p class="card-description">Category generating highest recorded revenue</p>
         </div>
 
     </div>
 
-
-    <!-- CATEGORY REVENUE CHART -->
-
-    <div class="panel">
-
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Category-wise Revenue</h3>
             <span class="panel-tag">Category Performance</span>
         </div>
 
         {% if categories.category_revenue %}
-
             <div class="chart-container">
                 <canvas id="categoryRevenueChart"></canvas>
             </div>
-
         {% else %}
-
             <p class="empty">
                 Category analytics is unavailable.
                 A valid category column and revenue column are required.
             </p>
-
         {% endif %}
-
     </div>
-
 
     <!-- COLUMN MAPPING -->
 
-    <div class="panel">
-
+    <div class="panel reveal">
         <div class="panel-header">
             <h3>Automatically Detected Columns</h3>
             <span class="panel-tag">Dataset Information</span>
         </div>
 
         {% if mapping %}
-
             <div class="mapping-list">
-
                 {% for role, column in mapping.items %}
-
                     <div class="mapping-item">
-                        <strong>{{ role|title }}:</strong>
-                        {{ column }}
+                        <strong>{{ role|title }}:</strong> {{ column }}
                     </div>
-
                 {% endfor %}
-
             </div>
-
         {% else %}
-
-            <p class="empty">
-                No matching columns detected.
-            </p>
-
+            <p class="empty">No matching columns detected.</p>
         {% endif %}
-
     </div>
 
 </div>
 
-
 <!-- DRILLDOWN MODAL -->
 
-<div class="drilldown-panel"
-     id="drilldownPanel"
-     aria-hidden="true">
-
-    <div class="drilldown-content"
-         role="dialog"
-         aria-modal="true"
+<div class="drilldown-panel" id="drilldownPanel" aria-hidden="true">
+    <div class="drilldown-content" role="dialog" aria-modal="true"
          aria-labelledby="drilldownTitle">
 
         <div class="drilldown-header">
+            <h2 id="drilldownTitle">Detailed Records</h2>
 
-            <h2 id="drilldownTitle">
-                Detailed Records
-            </h2>
-
-            <button class="drilldown-close"
-                    id="drilldownClose"
-                    type="button">
+            <button class="drilldown-close" id="drilldownClose" type="button">
                 Close ✕
             </button>
-
         </div>
 
-        <input type="text"
-               class="drilldown-search"
-               id="drilldownSearch"
-               placeholder="Search records..."
-               aria-label="Search records">
+        <input type="text" class="drilldown-search" id="drilldownSearch"
+               placeholder="Search records..." aria-label="Search records">
 
         <div class="drilldown-info" id="drilldownInfo">
             Loading records...
         </div>
 
         <div class="table-wrapper" id="drilldownTableContainer">
-            <div class="drilldown-loading">
-                Loading...
-            </div>
+            <div class="drilldown-loading">Loading...</div>
         </div>
 
         <div class="drilldown-pagination">
-
-            <button type="button" id="previousPage">
-                ← Previous
-            </button>
-
-            <span id="pageInfo">
-                Page 1
-            </span>
-
-            <button type="button" id="nextPage">
-                Next →
-            </button>
-
+            <button type="button" id="previousPage">← Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button type="button" id="nextPage">Next →</button>
         </div>
 
     </div>
-
 </div>
-
 
 <!-- CHART DATA -->
 
@@ -1135,6 +1136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let totalPages = 1;
     let searchTimer = null;
     let activeRequestController = null;
+    let lastFocusedElement = null;
 
     const drilldownPanel = document.getElementById("drilldownPanel");
     const drilldownTitle = document.getElementById("drilldownTitle");
@@ -1146,6 +1148,41 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextPage = document.getElementById("nextPage");
 
     let charts = [];
+
+
+    /* SCROLL REVEAL */
+
+    const revealElements = document.querySelectorAll(".reveal, .reveal-left");
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        });
+
+        revealElements.forEach(function(element) {
+            revealObserver.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function(element) {
+            element.classList.add("is-visible");
+        });
+
+    }
 
 
     /* HTML ESCAPE */
@@ -1167,7 +1204,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function getThemeColors() {
 
         const styles = getComputedStyle(document.documentElement);
-
         const dark = document.documentElement.dataset.theme === "dark";
 
         return {
@@ -1211,6 +1247,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+            if (chart.data.datasets) {
+                chart.data.datasets.forEach(function(dataset) {
+                    if (dataset.borderColor && dataset.borderColor !== "transparent") {
+                        // Keep chart-specific dataset colors.
+                    }
+                });
+            }
+
             chart.update("none");
 
         });
@@ -1227,18 +1271,25 @@ document.addEventListener("DOMContentLoaded", function () {
         currentPage = 1;
         currentSearch = "";
 
+        lastFocusedElement = document.activeElement;
+
         drilldownTitle.textContent = title;
         drilldownSearch.value = "";
 
         drilldownPanel.style.display = "block";
         drilldownPanel.setAttribute("aria-hidden", "false");
+
+        requestAnimationFrame(function() {
+            drilldownPanel.classList.add("modal-open");
+        });
+
         document.body.style.overflow = "hidden";
 
         loadDrilldown();
 
         setTimeout(function() {
             drilldownSearch.focus();
-        }, 50);
+        }, 100);
 
     };
 
@@ -1247,13 +1298,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function closeDrilldown() {
 
-        drilldownPanel.style.display = "none";
+        drilldownPanel.classList.remove("modal-open");
         drilldownPanel.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
 
         if (activeRequestController) {
             activeRequestController.abort();
             activeRequestController = null;
+        }
+
+        setTimeout(function() {
+            if (!drilldownPanel.classList.contains("modal-open")) {
+                drilldownPanel.style.display = "none";
+            }
+        }, 300);
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
         }
 
     }
@@ -1271,7 +1332,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("keydown", function(event) {
 
-        if (event.key === "Escape" && drilldownPanel.style.display === "block") {
+        if (event.key === "Escape" && drilldownPanel.classList.contains("modal-open")) {
             closeDrilldown();
         }
 
@@ -1286,7 +1347,8 @@ document.addEventListener("DOMContentLoaded", function () {
             activeRequestController.abort();
         }
 
-        activeRequestController = new AbortController();
+        const requestController = new AbortController();
+        activeRequestController = requestController;
 
         drilldownTableContainer.innerHTML =
             '<div class="drilldown-loading">Loading records...</div>';
@@ -1310,7 +1372,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     headers: {
                         "X-Requested-With": "XMLHttpRequest"
                     },
-                    signal: activeRequestController.signal
+                    signal: requestController.signal
                 }
             );
 
@@ -1320,6 +1382,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
 
+            if (requestController !== activeRequestController) return;
+
             if (!data.success) {
                 throw new Error(data.error || "Something went wrong.");
             }
@@ -1328,14 +1392,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } catch (error) {
 
-            if (error.name === "AbortError") {
-                return;
-            }
+            if (error.name === "AbortError") return;
 
             drilldownTableContainer.innerHTML =
-                '<p class="empty">' +
-                escapeHTML(error.message) +
-                '</p>';
+                '<p class="empty">' + escapeHTML(error.message) + '</p>';
 
             drilldownInfo.textContent = "Unable to load records.";
 
@@ -1400,8 +1460,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updatePagination() {
 
-        pageInfo.textContent =
-            "Page " + currentPage + " of " + totalPages;
+        pageInfo.textContent = "Page " + currentPage + " of " + totalPages;
 
         previousPage.disabled = currentPage <= 1;
         nextPage.disabled = currentPage >= totalPages;
@@ -1566,9 +1625,9 @@ document.addEventListener("DOMContentLoaded", function () {
                         pointBorderColor: colors.card,
                         pointBorderWidth: 2,
                         pointRadius: 5,
-                        pointHoverRadius: 7,
+                        pointHoverRadius: 8,
                         borderWidth: 3,
-                        tension: .35,
+                        tension: .4,
                         fill: true
                     }]
                 },
@@ -1577,6 +1636,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     responsive: true,
                     maintainAspectRatio: false,
+
+                    animation: {
+                        duration: 1400,
+                        easing: "easeOutQuart"
+                    },
 
                     onClick: function(event, elements) {
 
@@ -1677,7 +1741,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         ),
                         borderColor: colors.card,
                         borderWidth: 3,
-                        hoverOffset: 10
+                        hoverOffset: 12
                     }]
 
                 },
@@ -1687,6 +1751,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     responsive: true,
                     maintainAspectRatio: false,
                     cutout: "65%",
+
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true,
+                        duration: 1300,
+                        easing: "easeOutQuart"
+                    },
 
                     onClick: function(event, elements) {
 
@@ -1800,6 +1871,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     responsive: true,
                     maintainAspectRatio: false,
 
+                    animation: {
+                        duration: 1300,
+                        easing: "easeOutQuart",
+                        delay: function(context) {
+                            return context.dataIndex * 100;
+                        }
+                    },
+
                     onClick: function(event, elements) {
 
                         if (!elements.length) return;
@@ -1826,10 +1905,8 @@ document.addEventListener("DOMContentLoaded", function () {
                             callbacks: {
 
                                 label: function(context) {
-
                                     return "Revenue: ₹" +
                                         Number(context.parsed.y).toLocaleString("en-IN");
-
                                 }
 
                             }

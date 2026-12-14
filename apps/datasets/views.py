@@ -19,30 +19,84 @@ from apps.analytics.engine import generate_analytics
 
 from .forms import DatasetUploadForm, DatasetColumnMappingForm
 from .models import Dataset, CleanedDataset
+
 from .profiling import profile_dataset
+
 from .cleaning import (
     get_cleaning_suggestions,
     apply_cleaning_actions
 )
 
-
 logger = logging.getLogger(__name__)
 
 
-# ==========================================
+# =====================================================
 # 1. BUSINESS HELPER
-# ==========================================
+# =====================================================
 
 def get_user_business(user):
 
-    return Business.objects.filter(
+    print("\n========== DATASET BUSINESS DEBUG ==========")
+    print("Authenticated:", user.is_authenticated)
+    print("Username:", user.username)
+    print("User ID:", user.id)
+
+    business = Business.objects.filter(
         owner=user
     ).order_by('id').first()
 
+    print("Business Found:", business is not None)
 
-# ==========================================
-# 2. READ DATASET
-# ==========================================
+    if business:
+        print("Business ID:", business.id)
+        print("Business Name:", business.name)
+        print("Business Status:", business.status)
+
+    print("============================================\n")
+
+    return business
+
+
+def redirect_to_business_registration(request):
+
+    messages.warning(
+        request,
+        'Your business profile could not be found. Please contact support.'
+    )
+
+    return redirect('business_dashboard')
+
+
+# =====================================================
+# 2. DATASET ACCESS HELPER
+# =====================================================
+
+def get_business_dataset(user, dataset_id, ready_only=False):
+
+    business = get_user_business(user)
+
+    if not business:
+        return None, None
+
+    filters = {
+        'id': dataset_id,
+        'business': business
+    }
+
+    if ready_only:
+        filters['status'] = 'ready'
+
+    dataset = get_object_or_404(
+        Dataset,
+        **filters
+    )
+
+    return business, dataset
+
+
+# =====================================================
+# 3. READ DATASET
+# =====================================================
 
 def get_dataset_dataframe(dataset):
 
@@ -54,10 +108,9 @@ def get_dataset_dataframe(dataset):
         if dataset.file_type == 'csv':
 
             try:
-
                 file_obj.seek(0)
 
-                return pd.read_csv(
+                df = pd.read_csv(
                     file_obj,
                     encoding='utf-8-sig'
                 )
@@ -66,7 +119,7 @@ def get_dataset_dataframe(dataset):
 
                 file_obj.seek(0)
 
-                return pd.read_csv(
+                df = pd.read_csv(
                     file_obj,
                     encoding='cp1252'
                 )
@@ -75,17 +128,25 @@ def get_dataset_dataframe(dataset):
 
             file_obj.seek(0)
 
-            return pd.read_excel(
+            df = pd.read_excel(
                 file_obj,
                 engine='openpyxl'
             )
 
-    raise ValueError('Unsupported file format.')
+        else:
+            raise ValueError('Unsupported file format.')
+
+    if df.empty or len(df.columns) == 0:
+        raise ValueError(
+            'The uploaded dataset contains no records.'
+        )
+
+    return df
 
 
-# ==========================================
-# 3. AVAILABLE CLEANING ACTIONS
-# ==========================================
+# =====================================================
+# 4. AVAILABLE CLEANING ACTIONS
+# =====================================================
 
 def get_available_cleaning_actions(df):
 
@@ -101,13 +162,13 @@ def get_available_cleaning_actions(df):
     return {
         suggestion['type']
         for suggestion in suggestions
-        if suggestion['type'] in supported_actions
+        if suggestion.get('type') in supported_actions
     }
 
 
-# ==========================================
-# 4. DATASET UPLOAD
-# ==========================================
+# =====================================================
+# 5. DATASET UPLOAD
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_upload_view(request):
@@ -115,13 +176,7 @@ def dataset_upload_view(request):
     business = get_user_business(request.user)
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
+        return redirect_to_business_registration(request)
 
     if request.method == 'POST':
 
@@ -141,6 +196,22 @@ def dataset_upload_view(request):
                 dataset.file.name
             ).suffix.lower().replace('.', '')
 
+            if extension not in ['csv', 'xlsx']:
+
+                messages.error(
+                    request,
+                    'Only CSV and XLSX files are supported.'
+                )
+
+                return render(
+                    request,
+                    'datasets/upload.html',
+                    {
+                        'form': form,
+                        'business': business
+                    }
+                )
+
             dataset.file_type = extension
             dataset.status = 'processing'
 
@@ -149,12 +220,6 @@ def dataset_upload_view(request):
             try:
 
                 df = get_dataset_dataframe(dataset)
-
-                if df.empty or len(df.columns) == 0:
-
-                    raise ValueError(
-                        'The uploaded dataset contains no records.'
-                    )
 
                 dataset.row_count = len(df)
                 dataset.column_count = len(df.columns)
@@ -172,6 +237,8 @@ def dataset_upload_view(request):
                     request,
                     'Dataset uploaded and processed successfully!'
                 )
+
+                return redirect('dataset_list')
 
             except Exception:
 
@@ -194,10 +261,10 @@ def dataset_upload_view(request):
 
                 messages.error(
                     request,
-                    'Dataset processing failed. Please check your file and try again.'
+                    'Dataset processing failed. Please check your file.'
                 )
 
-            return redirect('dataset_list')
+                return redirect('dataset_list')
 
     else:
 
@@ -213,9 +280,9 @@ def dataset_upload_view(request):
     )
 
 
-# ==========================================
-# 5. DATASET LIST
-# ==========================================
+# =====================================================
+# 6. DATASET LIST
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_list_view(request):
@@ -223,13 +290,7 @@ def dataset_list_view(request):
     business = get_user_business(request.user)
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
+        return redirect_to_business_registration(request)
 
     datasets = Dataset.objects.filter(
         business=business
@@ -245,29 +306,20 @@ def dataset_list_view(request):
     )
 
 
-# ==========================================
-# 6. DATASET PREVIEW
-# ==========================================
+# =====================================================
+# 7. DATASET PREVIEW
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_preview_view(request, dataset_id):
 
-    business = get_user_business(request.user)
+    business, dataset = get_business_dataset(
+        request.user,
+        dataset_id
+    )
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
-
-    dataset = get_object_or_404(
-        Dataset,
-        id=dataset_id,
-        business=business
-    )
+        return redirect_to_business_registration(request)
 
     cleaned_versions = dataset.cleaned_versions.order_by(
         '-created_at'
@@ -329,6 +381,7 @@ def dataset_preview_view(request, dataset_id):
 
             'columns': columns,
             'rows': rows,
+
             'total_columns': len(columns),
             'preview_count': len(rows),
 
@@ -359,10 +412,12 @@ def dataset_preview_view(request, dataset_id):
 
             'columns': [],
             'rows': [],
+
             'total_columns': 0,
             'preview_count': 0,
 
             'profile': None,
+
             'cleaning_suggestions': [],
             'cleaned_versions': cleaned_versions,
 
@@ -373,7 +428,8 @@ def dataset_preview_view(request, dataset_id):
             'analytics_error': None,
 
             'error': (
-                'Unable to preview this dataset. Please check the uploaded file.'
+                'Unable to preview this dataset. '
+                'Please check the uploaded file.'
             ),
         }
 
@@ -384,30 +440,21 @@ def dataset_preview_view(request, dataset_id):
     )
 
 
-# ==========================================
-# 7. BUSINESS COLUMN MAPPING
-# ==========================================
+# =====================================================
+# 8. COLUMN MAPPING
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_mapping_view(request, dataset_id):
 
-    business = get_user_business(request.user)
+    business, dataset = get_business_dataset(
+        request.user,
+        dataset_id,
+        ready_only=True
+    )
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
-
-    dataset = get_object_or_404(
-        Dataset,
-        id=dataset_id,
-        business=business,
-        status='ready'
-    )
+        return redirect_to_business_registration(request)
 
     try:
 
@@ -511,30 +558,21 @@ def dataset_mapping_view(request, dataset_id):
         )
 
 
-# ==========================================
-# 8. DATASET CLEANING
-# ==========================================
+# =====================================================
+# 9. DATASET CLEANING
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_clean_view(request, dataset_id):
 
-    business = get_user_business(request.user)
+    business, dataset = get_business_dataset(
+        request.user,
+        dataset_id,
+        ready_only=True
+    )
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
-
-    dataset = get_object_or_404(
-        Dataset,
-        id=dataset_id,
-        business=business,
-        status='ready'
-    )
+        return redirect_to_business_registration(request)
 
     try:
 
@@ -640,9 +678,9 @@ def dataset_clean_view(request, dataset_id):
         )
 
 
-# ==========================================
-# 9. SAVE CLEANED DATASET
-# ==========================================
+# =====================================================
+# 10. SAVE CLEANED DATASET
+# =====================================================
 
 @login_required(login_url='login')
 def dataset_clean_save_view(request, dataset_id):
@@ -654,23 +692,14 @@ def dataset_clean_save_view(request, dataset_id):
             dataset_id=dataset_id
         )
 
-    business = get_user_business(request.user)
+    business, dataset = get_business_dataset(
+        request.user,
+        dataset_id,
+        ready_only=True
+    )
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
-
-    dataset = get_object_or_404(
-        Dataset,
-        id=dataset_id,
-        business=business,
-        status='ready'
-    )
+        return redirect_to_business_registration(request)
 
     try:
 
@@ -789,9 +818,9 @@ def dataset_clean_save_view(request, dataset_id):
         )
 
 
-# ==========================================
-# 10. DOWNLOAD CLEANED DATASET
-# ==========================================
+# =====================================================
+# 11. DOWNLOAD CLEANED DATASET
+# =====================================================
 
 @login_required(login_url='login')
 def download_cleaned_dataset_view(request, cleaned_dataset_id):
@@ -799,13 +828,7 @@ def download_cleaned_dataset_view(request, cleaned_dataset_id):
     business = get_user_business(request.user)
 
     if not business:
-
-        messages.error(
-            request,
-            'No business found for your account.'
-        )
-
-        return redirect('business_dashboard')
+        return redirect_to_business_registration(request)
 
     cleaned_dataset = get_object_or_404(
         CleanedDataset,

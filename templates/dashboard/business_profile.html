@@ -1,0 +1,924 @@
+{% extends "base.html" %}
+
+{% block title %}Business Profile | DataPilot AI{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ==========================================
+   PROFILE PAGE
+========================================== */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   SLIDING ANIMATIONS
+========================================== */
+
+.profile-page .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .65s ease,
+        transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.profile-page .reveal-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.profile-page .reveal-right {
+    opacity: 0;
+    transform: translateX(35px);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.profile-page .reveal.is-visible,
+.profile-page .reveal-left.is-visible,
+.profile-page .reveal-right.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* ==========================================
+   PROFILE HEADER
+========================================== */
+
+.profile-header {
+    background: linear-gradient(
+        120deg,
+        #7029c7,
+        #a13ce0,
+        #f47713
+    );
+
+    border-radius: 20px;
+    padding: 32px;
+    color: #fff;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+
+    animation: headerSlide .8s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes headerSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-header::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 35px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    right: -55px;
+    top: -90px;
+    transition: transform 1s ease;
+}
+
+.profile-header:hover::after {
+    transform: scale(1.15) rotate(15deg);
+}
+
+.profile-header-content {
+    position: relative;
+    z-index: 1;
+    animation: headerContentSlide .8s .15s both;
+}
+
+@keyframes headerContentSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.profile-header h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin: 0 0 9px;
+}
+
+.profile-header p {
+    margin: 0;
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+}
+
+/* ==========================================
+   PROFILE LAYOUT
+========================================== */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(270px, .8fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* ==========================================
+   PROFILE CARDS
+========================================== */
+
+.profile-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 22px;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.profile-card:hover {
+    border-color: rgba(133,59,209,.35);
+    box-shadow: 0 10px 28px rgba(25,40,70,.06);
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 19px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--purple-light);
+    color: var(--purple);
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+.profile-card:hover .profile-icon {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+.profile-card-header h2 {
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--text);
+    margin: 0 0 4px;
+}
+
+.profile-card-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ==========================================
+   PROFILE FORM
+========================================== */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profile-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.profile-field label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text);
+}
+
+.profile-field input,
+.profile-field select,
+.profile-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 13px;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.profile-field input:hover,
+.profile-field select:hover,
+.profile-field textarea:hover {
+    border-color: var(--purple);
+}
+
+.profile-field input:focus,
+.profile-field select:focus,
+.profile-field textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(133,59,209,.12);
+}
+
+.profile-field textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.field-error {
+    color: #dc3545;
+    font-size: 12px;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.profile-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.profile-btn:hover {
+    transform: translateY(-3px);
+}
+
+.profile-btn:active {
+    transform: translateY(0);
+}
+
+.profile-btn:focus-visible {
+    outline: 3px solid rgba(133,59,209,.35);
+    outline-offset: 3px;
+}
+
+.profile-btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #7428e7, #a52be4);
+    box-shadow: 0 5px 14px rgba(133,59,209,.2);
+}
+
+.profile-btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(133,59,209,.3);
+}
+
+.profile-btn-secondary {
+    color: var(--text);
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+}
+
+/* ==========================================
+   ACCOUNT STATUS
+========================================== */
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+
+    transition:
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.profile-status:hover {
+    transform: translateX(4px);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f59e0b;
+    flex-shrink: 0;
+}
+
+.status-active .status-dot {
+    background: #16a34a;
+}
+
+.status-rejected .status-dot,
+.status-suspended .status-dot {
+    background: #dc3545;
+}
+
+.status-info strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+    text-transform: capitalize;
+}
+
+.status-info span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* ==========================================
+   ACCOUNT INFORMATION
+========================================== */
+
+.profile-info-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left .25s ease;
+}
+
+.profile-info-item:hover {
+    padding-left: 5px;
+}
+
+.profile-info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.profile-info-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.profile-info-item strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+    word-break: break-word;
+}
+
+/* ==========================================
+   PROFILE NOTE
+========================================== */
+
+.profile-note {
+    padding: 14px;
+    background: var(--purple-light);
+    border-radius: 11px;
+    color: var(--purple);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+/* ==========================================
+   SUCCESS / ERROR MESSAGES
+========================================== */
+
+.profile-success {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    font-size: 13px;
+    margin-bottom: 20px;
+
+    animation: messageSlide .5s ease both;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-error-message {
+    color: #dc3545;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width: 850px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .profile-header {
+        padding: 25px 20px;
+    }
+
+    .profile-header h1 {
+        font-size: 22px;
+    }
+
+    .profile-card {
+        padding: 19px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .profile-field.full-width {
+        grid-column: auto;
+    }
+
+    .profile-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .profile-page .reveal,
+    .profile-page .reveal-left,
+    .profile-page .reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- PAGE HEADER -->
+
+    <section class="profile-header">
+
+        <div class="profile-header-content">
+
+            <h1>Business Profile</h1>
+
+            <p>
+                Manage your business information and account details.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    {% if success %}
+
+    <div class="profile-success reveal">
+
+        <i class="fas fa-check-circle"></i>
+
+        Your business profile has been updated successfully.
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="profile-layout">
+
+        <!-- LEFT: EDIT FORM -->
+
+        <div class="reveal-left">
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+
+                    <div>
+                        <h2>Business Information</h2>
+
+                        <p>
+                            Update your registered business details.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="profile-error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="profile-form-grid">
+
+                        {% for field in form %}
+
+                            <div class="profile-field reveal
+                                {% if field.name == 'address' %}
+                                    full-width
+                                {% endif %}">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.errors %}
+
+                                    <div class="field-error">
+                                        {{ field.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- FORM BUTTONS -->
+
+                    <div class="profile-actions reveal">
+
+                        <a href="{% url 'business_dashboard' %}"
+                           class="profile-btn profile-btn-secondary">
+
+                            <i class="fas fa-arrow-left"></i>
+
+                            Back to Dashboard
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="profile-btn profile-btn-primary">
+
+                            <i class="fas fa-save"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: ACCOUNT INFORMATION -->
+
+        <div class="reveal-right">
+
+            <!-- ACCOUNT STATUS -->
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account Status</h2>
+
+                        <p>
+                            Your current business account status.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-status status-{{ business.status }}">
+
+                    <div class="status-dot"></div>
+
+                    <div class="status-info">
+
+                        <strong>
+                            {{ business.get_status_display }}
+                        </strong>
+
+                        <span>
+                            Business account status
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-note">
+
+                    <i class="fas fa-info-circle"></i>
+
+                    Your account status is managed by the DataPilot AI
+                    administration team. You cannot change it from
+                    your business profile.
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="profile-card reveal">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account Information</h2>
+
+                        <p>
+                            Registered business details.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Business ID</span>
+
+                    <strong>#{{ business.id }}</strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Business Name</span>
+
+                    <strong>{{ business.name }}</strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Industry</span>
+
+                    <strong>{{ business.get_industry_display }}</strong>
+
+                </div>
+
+
+                <div class="profile-info-item">
+
+                    <span>Registration Date</span>
+
+                    <strong>
+                        {{ business.created_at|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const profilePage = document.querySelector(".profile-page");
+
+    if (!profilePage) return;
+
+
+    /* ==========================================
+       SCROLL REVEAL ANIMATIONS
+    ========================================== */
+
+    const revealElements = profilePage.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right"
+    );
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    if (
+        reduceMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+
+        revealElements.forEach(element => {
+            element.classList.add("is-visible");
+        });
+
+        return;
+
+    }
+
+
+    const observer = new IntersectionObserver(
+
+        function (entries, observerInstance) {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const element = entry.target;
+
+                    const siblings = Array.from(
+                        element.parentElement.children
+                    ).filter(child =>
+                        child.matches(
+                            ".reveal, .reveal-left, .reveal-right"
+                        )
+                    );
+
+                    const index = siblings.indexOf(element);
+
+                    element.style.transitionDelay =
+                        `${Math.min(index * 80, 320)}ms`;
+
+                    element.classList.add("is-visible");
+
+                    observerInstance.unobserve(element);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -30px 0px"
+        }
+
+    );
+
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+
+    /* ==========================================
+       FORM SUBMISSION FEEDBACK
+    ========================================== */
+
+    const profileForm = profilePage.querySelector("form");
+
+    if (profileForm) {
+
+        profileForm.addEventListener("submit", function () {
+
+            const submitButton = profileForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            if (submitButton) {
+
+                submitButton.style.opacity = "0.8";
+
+                submitButton.style.cursor = "wait";
+
+            }
+
+        });
+
+    }
+
+
+});
+</script>
+
+{% endblock %}

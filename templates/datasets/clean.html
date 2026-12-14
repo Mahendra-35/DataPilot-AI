@@ -1,588 +1,960 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Clean Dataset | DataPilot AI{% endblock %}
 
-    <title>Clean Dataset | DataPilot AI</title>
+{% block page_heading %}Dataset Cleaning{% endblock %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+{% block extra_css %}
+<style>
+    #cleaning-page {
+        --clean-orange: var(--orange, #F58A19);
+        --clean-purple: var(--purple, #853BD1);
+        --clean-border: var(--border, #E0E6EF);
+        --clean-muted: var(--text-muted, #7B8799);
+        --clean-text: var(--text-main, #263247);
+        --clean-card: var(--card-bg, #FFFFFF);
+        --clean-bg: var(--page-bg, #EDF3FB);
+
+        color: var(--clean-text);
+        animation: cleanPageEnter .55s ease both;
+    }
+
+    @keyframes cleanPageEnter {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes cleanSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-22px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes cleanSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes cleanSlideLeft {
+        from {
+            opacity: 0;
+            transform: translateX(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes cleanPulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(133, 59, 209, 0);
+        }
+        50% {
+            box-shadow: 0 0 0 5px rgba(133, 59, 209, .08);
+        }
+    }
+
+    #cleaning-page .clean-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+        animation: cleanSlideDown .65s ease both;
+    }
+
+    #cleaning-page .header-content h1 {
+        font-size: clamp(23px, 3vw, 30px);
+        font-weight: 800;
+        letter-spacing: -.8px;
+        color: var(--clean-text);
+        margin: 0;
+    }
+
+    #cleaning-page .subtitle {
+        color: var(--clean-muted);
+        font-size: 14px;
+        margin-top: 8px;
+        line-height: 1.6;
+    }
+
+    #cleaning-page .header-icon {
+        display: inline-flex;
+        width: 43px;
+        height: 43px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: var(--orange-light, #FFF2E3);
+        color: var(--clean-orange);
+        margin-right: 10px;
+        font-size: 19px;
+        vertical-align: middle;
+    }
+
+    #cleaning-page .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: var(--clean-text);
+        background: var(--clean-card);
+        border: 1px solid var(--clean-border);
+        padding: 11px 17px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .25s ease;
+    }
+
+    #cleaning-page .back-btn:hover {
+        border-color: var(--clean-purple);
+        color: var(--clean-purple);
+        transform: translateX(-4px);
+        box-shadow: 0 5px 15px rgba(133, 59, 209, .08);
+    }
+
+    #cleaning-page .clean-card {
+        background: var(--clean-card);
+        border: 1px solid var(--clean-border);
+        border-radius: 17px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 20px rgba(30, 41, 59, .035);
+        animation: cleanSlideUp .7s ease both;
+    }
+
+    #cleaning-page .info-card {
+        animation-delay: .08s;
+    }
+
+    #cleaning-page .suggestions-card {
+        animation-delay: .18s;
+    }
+
+    #cleaning-page .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--clean-text);
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    #cleaning-page .section-heading i {
+        color: var(--clean-purple);
+        font-size: 17px;
+    }
+
+    /* Dataset Information */
+
+    #cleaning-page .dataset-info {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    #cleaning-page .info-box {
+        background: var(--clean-bg);
+        border: 1px solid var(--clean-border);
+        border-radius: 13px;
+        padding: 19px;
+        min-width: 0;
+        transition: .25s ease;
+    }
+
+    #cleaning-page .info-box:hover {
+        transform: translateY(-4px);
+        border-color: var(--clean-purple);
+        box-shadow: 0 8px 20px rgba(133, 59, 209, .08);
+    }
+
+    #cleaning-page .info-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--clean-muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    #cleaning-page .info-label i {
+        color: var(--clean-orange);
+        font-size: 14px;
+    }
+
+    #cleaning-page .info-value {
+        color: var(--clean-text);
+        font-size: 21px;
+        font-weight: 800;
+        margin-top: 11px;
+        word-break: break-word;
+    }
+
+    /* Suggestions Toolbar */
+
+    #cleaning-page .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    #cleaning-page .toolbar .section-heading {
+        margin: 0;
+    }
+
+    #cleaning-page .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    #cleaning-page .select-all-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--clean-text);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    #cleaning-page input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--clean-purple);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    #cleaning-page .small-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--clean-border);
+        background: var(--clean-bg);
+        color: var(--clean-text);
+        padding: 9px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    #cleaning-page .small-btn:hover {
+        color: var(--clean-purple);
+        border-color: var(--clean-purple);
+        transform: translateY(-2px);
+    }
+
+    /* Suggestion Items */
+
+    #cleaning-page .suggestion-list {
+        display: grid;
+        gap: 13px;
+    }
+
+    #cleaning-page .suggestion {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid var(--clean-border);
+        border-radius: 13px;
+        background: var(--clean-card);
+        cursor: pointer;
+        transition: border-color .25s ease,
+                    background .25s ease,
+                    transform .25s ease,
+                    box-shadow .25s ease;
+        animation: cleanSlideLeft .55s ease both;
+    }
+
+    #cleaning-page .suggestion:nth-child(1) { animation-delay: .08s; }
+    #cleaning-page .suggestion:nth-child(2) { animation-delay: .14s; }
+    #cleaning-page .suggestion:nth-child(3) { animation-delay: .20s; }
+    #cleaning-page .suggestion:nth-child(4) { animation-delay: .26s; }
+    #cleaning-page .suggestion:nth-child(5) { animation-delay: .32s; }
+    #cleaning-page .suggestion:nth-child(6) { animation-delay: .38s; }
+    #cleaning-page .suggestion:nth-child(n+7) { animation-delay: .42s; }
+
+    #cleaning-page .suggestion:hover {
+        border-color: var(--clean-purple);
+        background: var(--clean-bg);
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(133, 59, 209, .07);
+    }
+
+    #cleaning-page .suggestion.selected {
+        border-color: var(--clean-purple);
+        background: rgba(133, 59, 209, .045);
+        box-shadow: inset 3px 0 0 var(--clean-purple);
+    }
+
+    #cleaning-page .suggestion > input {
+        margin-top: 4px;
+    }
+
+    #cleaning-page .suggestion-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #cleaning-page .suggestion-title {
+        color: var(--clean-text);
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    #cleaning-page .suggestion-description {
+        color: var(--clean-muted);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    #cleaning-page .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--purple-light, #F3EAFE);
+        color: var(--clean-purple);
+        font-size: 10px;
+        font-weight: 800;
+        padding: 6px 10px;
+        border-radius: 20px;
+        margin-top: 11px;
+        letter-spacing: .3px;
+    }
+
+    /* Empty State */
+
+    #cleaning-page .empty-state {
+        text-align: center;
+        padding: 45px 20px;
+        background: var(--clean-bg);
+        border: 1px dashed var(--clean-border);
+        border-radius: 14px;
+        animation: cleanSlideUp .6s ease both;
+    }
+
+    #cleaning-page .empty-icon {
+        display: flex;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 16px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, .12);
+        color: #10B981;
+        font-size: 27px;
+    }
+
+    #cleaning-page .empty-state h3 {
+        color: var(--clean-text);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    #cleaning-page .empty-state p {
+        color: var(--clean-muted);
+        font-size: 13px;
+        margin-top: 9px;
+        line-height: 1.7;
+    }
+
+    /* Selection Information */
+
+    #cleaning-page .selection-info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 20px;
+        padding: 13px 15px;
+        border-radius: 10px;
+        background: var(--purple-light, #F3EAFE);
+        color: var(--clean-purple);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    #cleaning-page .selection-info i {
+        font-size: 15px;
+    }
+
+    #cleaning-page #selectedCount {
+        font-size: 16px;
+        font-weight: 900;
+    }
+
+    /* Footer */
+
+    #cleaning-page .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 23px;
+        padding-top: 20px;
+        border-top: 1px solid var(--clean-border);
+    }
+
+    #cleaning-page .cancel-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--clean-muted);
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    #cleaning-page .cancel-btn:hover {
+        color: var(--clean-purple);
+    }
+
+    #cleaning-page .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(
+            110deg,
+            var(--clean-orange),
+            var(--clean-purple)
+        );
+        color: #FFFFFF;
+        border: none;
+        padding: 13px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 5px 14px rgba(133, 59, 209, .17);
+        transition: .25s ease;
+    }
+
+    #cleaning-page .primary-btn:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 20px rgba(133, 59, 209, .25);
+    }
+
+    #cleaning-page .primary-btn:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+    #cleaning-page .primary-btn .btn-arrow {
+        transition: transform .2s ease;
+    }
+
+    #cleaning-page .primary-btn:hover:not(:disabled) .btn-arrow {
+        transform: translateX(4px);
+    }
+
+    #cleaning-page button:focus-visible,
+    #cleaning-page a:focus-visible,
+    #cleaning-page input:focus-visible {
+        outline: 3px solid var(--clean-orange);
+        outline-offset: 3px;
+    }
+
+    /* Responsive */
+
+    @media(max-width: 850px) {
+        #cleaning-page .dataset-info {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        #cleaning-page .clean-card {
+            padding: 18px;
+            border-radius: 14px;
         }
 
-        body {
-            background: #F0F9FF;
-            color: #334155;
-        }
-
-        .container {
-            max-width: 1150px;
-            margin: 40px auto;
-            padding: 0 22px;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-        }
-
-        h1 {
-            color: #172554;
-            font-size: 28px;
-        }
-
-        .subtitle {
-            color: #64748B;
-            margin-top: 7px;
-        }
-
-        .back-btn {
-            text-decoration: none;
-            color: #1E40AF;
-            font-weight: 600;
-            border: 1px solid #BFDBFE;
-            background: white;
-            padding: 11px 18px;
-            border-radius: 9px;
-        }
-
-        .back-btn:hover {
-            background: #EFF6FF;
-        }
-
-        .card {
-            background: #FFFFFF;
-            border: 1px solid #DBEAFE;
-            border-radius: 15px;
-            padding: 24px;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.04);
-        }
-
-        .card h2 {
-            color: #172554;
-            font-size: 19px;
-            margin-bottom: 18px;
-        }
-
-        .dataset-info {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .info-box {
-            background: #F8FAFC;
-            padding: 17px;
-            border-radius: 10px;
-            border: 1px solid #E2E8F0;
-        }
-
-        .info-box span {
-            color: #64748B;
-            font-size: 13px;
-        }
-
-        .info-box h3 {
-            color: #1E40AF;
-            margin-top: 8px;
-            font-size: 21px;
-            word-break: break-word;
-        }
-
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .toolbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .select-all-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #1E40AF;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .select-all-label input {
-            width: 18px;
-            height: 18px;
-            accent-color: #1E40AF;
-            cursor: pointer;
-        }
-
-        .small-btn {
-            border: 1px solid #BFDBFE;
-            background: #EFF6FF;
-            color: #1E40AF;
-            padding: 8px 13px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .small-btn:hover {
-            background: #DBEAFE;
-        }
-
-        .suggestion {
-            border: 1px solid #DBEAFE;
-            border-radius: 11px;
-            padding: 17px;
-            margin-bottom: 13px;
-            display: flex;
-            gap: 14px;
+        #cleaning-page .clean-header {
             align-items: flex-start;
-            transition: 0.2s;
-            cursor: pointer;
         }
 
-        .suggestion:hover {
-            border-color: #38BDF8;
-            background: #F8FCFF;
+        #cleaning-page .back-btn {
+            width: 100%;
+            justify-content: center;
         }
 
-        .suggestion input {
-            width: 18px;
-            height: 18px;
-            margin-top: 3px;
-            accent-color: #1E40AF;
-            cursor: pointer;
-            flex-shrink: 0;
+        #cleaning-page .dataset-info {
+            grid-template-columns: 1fr;
+            gap: 11px;
         }
 
-        .suggestion-content {
-            flex: 1;
+        #cleaning-page .toolbar {
+            align-items: flex-start;
         }
 
-        .suggestion-title {
-            color: #172554;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .suggestion-description {
-            color: #64748B;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #DBEAFE;
-            color: #1E40AF;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 5px 9px;
-            border-radius: 20px;
-            margin-top: 9px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 35px 15px;
-            color: #64748B;
-            background: #F8FAFC;
-            border-radius: 10px;
-        }
-
-        .empty-state h3 {
-            color: #166534;
-        }
-
-        .selection-info {
-            color: #64748B;
-            font-size: 14px;
-            margin-top: 15px;
-        }
-
-        .footer {
-            display: flex;
+        #cleaning-page .toolbar-actions {
+            width: 100%;
             justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
         }
 
-        .primary-btn {
-            background: #1E40AF;
-            color: white;
-            border: none;
-            padding: 13px 23px;
-            border-radius: 9px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
+        #cleaning-page .suggestion {
+            padding: 15px;
         }
 
-        .primary-btn:hover {
-            background: #1E3A8A;
+        #cleaning-page .footer {
+            align-items: stretch;
+            flex-direction: column;
         }
 
-        .primary-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        #cleaning-page .primary-btn {
+            width: 100%;
         }
 
-        .cancel-btn {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 600;
+        #cleaning-page .cancel-btn {
+            justify-content: center;
+            padding: 9px;
         }
+    }
 
-        .cancel-btn:hover {
-            color: #1E40AF;
+    @media(prefers-reduced-motion: reduce) {
+        #cleaning-page *,
+        #cleaning-page *::before,
+        #cleaning-page *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
         }
+    }
+</style>
+{% endblock %}
 
-        button:focus-visible,
-        a:focus-visible,
-        input:focus-visible {
-            outline: 3px solid #38BDF8;
-            outline-offset: 3px;
-        }
 
-        @media(max-width: 650px) {
-            .container {
-                margin: 25px auto;
-            }
+{% block content %}
 
-            .dataset-info {
-                grid-template-columns: 1fr;
-            }
+<div id="cleaning-page">
 
-            .header {
-                align-items: flex-start;
-            }
+    <!-- Header -->
 
-            .toolbar {
-                align-items: flex-start;
-            }
+    <div class="clean-header">
 
-            .toolbar-actions {
-                width: 100%;
-                justify-content: space-between;
-            }
+        <div class="header-content">
 
-            .card {
-                padding: 18px;
-            }
+            <h1>
+                <span class="header-icon">
+                    <i class="fas fa-broom"></i>
+                </span>
+                Dataset Cleaning
+            </h1>
 
-            .primary-btn {
-                width: 100%;
-            }
-        }
-    </style>
-
-</head>
-
-<body>
-
-    <div class="container">
-
-        <!-- Header -->
-
-        <div class="header">
-
-            <div>
-                <h1>Dataset Cleaning</h1>
-
-                <p class="subtitle">
-                    Review data quality issues and select cleaning actions.
-                </p>
-            </div>
-
-            <a href="{% url 'dataset_preview' dataset.id %}" class="back-btn">
-                ← Back to Dataset
-            </a>
+            <p class="subtitle">
+                Review data quality issues and select the cleaning actions
+                you want to apply to your dataset.
+            </p>
 
         </div>
 
+        <a href="{% url 'dataset_preview' dataset.id %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dataset
+        </a>
 
-        <!-- Dataset Information -->
+    </div>
 
-        <div class="card">
 
-            <h2>Dataset Information</h2>
+    <!-- Dataset Information -->
 
-            <div class="dataset-info">
+    <div class="clean-card info-card">
 
-                <div class="info-box">
-                    <span>Dataset Name</span>
-                    <h3>{{ dataset.name }}</h3>
+        <h2 class="section-heading">
+            <i class="fas fa-database"></i>
+            Dataset Information
+        </h2>
+
+        <div class="dataset-info">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    <i class="fas fa-file-alt"></i>
+                    Dataset Name
                 </div>
 
-                <div class="info-box">
-                    <span>Total Rows</span>
-                    <h3>{{ row_count }}</h3>
-                </div>
-
-                <div class="info-box">
-                    <span>Total Columns</span>
-                    <h3>{{ column_count }}</h3>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Cleaning Suggestions -->
-
-        <div class="card">
-
-            <div class="toolbar">
-
-                <h2>Detected Cleaning Suggestions</h2>
-
-                <div class="toolbar-actions">
-
-                    <label class="select-all-label">
-
-                        <input
-                            type="checkbox"
-                            id="selectAll"
-                        >
-
-                        Select All
-
-                    </label>
-
-                    <button
-                        type="button"
-                        class="small-btn"
-                        id="clearAll"
-                    >
-                        Clear All
-                    </button>
-
+                <div class="info-value">
+                    {{ dataset.name }}
                 </div>
 
             </div>
 
+            <div class="info-box">
 
-            {% if cleaning_suggestions %}
-
-                <form
-                    method="POST"
-                    id="cleaningForm"
-                    action="{% url 'dataset_clean' dataset.id %}"
-                >
-
-                    {% csrf_token %}
-
-                    {% for suggestion in cleaning_suggestions %}
-
-                        <label class="suggestion">
-
-                            <input
-                                type="checkbox"
-                                name="selected_actions"
-                                value="{{ suggestion.type }}"
-                                class="cleaning-checkbox"
-                            >
-
-                            <div class="suggestion-content">
-
-                                <div class="suggestion-title">
-                                    {{ suggestion.title|default:suggestion.type }}
-                                </div>
-
-                                <div class="suggestion-description">
-                                    {{ suggestion.description }}
-                                </div>
-
-                                <span class="badge">
-                                    {{ suggestion.type }}
-                                </span>
-
-                            </div>
-
-                        </label>
-
-                    {% endfor %}
-
-
-                    <!-- Selection Information -->
-
-                    <div class="selection-info">
-
-                        <span id="selectedCount">0</span>
-                        cleaning actions selected.
-
-                    </div>
-
-
-                    <!-- Footer Buttons -->
-
-                    <div class="footer" style="margin-top: 25px;">
-
-                        <a
-                            href="{% url 'dataset_list' %}"
-                            class="cancel-btn"
-                        >
-                            Cancel
-                        </a>
-
-                        <button
-                            type="submit"
-                            class="primary-btn"
-                            id="continueBtn"
-                            disabled
-                        >
-                            Continue to Cleaning Preview →
-                        </button>
-
-                    </div>
-
-                </form>
-
-            {% else %}
-
-                <!-- Empty State -->
-
-                <div class="empty-state">
-
-                    <h3>Excellent! No Cleaning Suggestions</h3>
-
-                    <p style="margin-top: 10px;">
-                        No detectable cleaning issues were found in this dataset.
-                    </p>
-
+                <div class="info-label">
+                    <i class="fas fa-table"></i>
+                    Total Rows
                 </div>
 
-            {% endif %}
+                <div class="info-value">
+                    {{ row_count }}
+                </div>
+
+            </div>
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    <i class="fas fa-columns"></i>
+                    Total Columns
+                </div>
+
+                <div class="info-value">
+                    {{ column_count }}
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
 
-    <!-- JavaScript -->
+    <!-- Cleaning Suggestions -->
 
-    <script>
+    <div class="clean-card suggestions-card">
 
-        const checkboxes = document.querySelectorAll(
-            '.cleaning-checkbox'
-        );
+        <div class="toolbar">
 
-        const selectAllBtn = document.getElementById('selectAll');
+            <h2 class="section-heading">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Detected Cleaning Suggestions
+            </h2>
 
-        const clearAllBtn = document.getElementById('clearAll');
+            {% if cleaning_suggestions %}
 
-        const selectedCount = document.getElementById('selectedCount');
+            <div class="toolbar-actions">
 
-        const continueBtn = document.getElementById('continueBtn');
+                <label class="select-all-label">
+
+                    <input
+                        type="checkbox"
+                        id="selectAll"
+                    >
+
+                    Select All
+
+                </label>
+
+                <button
+                    type="button"
+                    class="small-btn"
+                    id="clearAll"
+                >
+                    <i class="fas fa-eraser"></i>
+                    Clear All
+                </button>
+
+            </div>
+
+            {% endif %}
+
+        </div>
 
 
-        // Update checkbox selection information
+        {% if cleaning_suggestions %}
 
-        function updateSelection() {
+        <form
+            method="POST"
+            id="cleaningForm"
+            action="{% url 'dataset_clean' dataset.id %}"
+        >
 
-            const selected = document.querySelectorAll(
-                '.cleaning-checkbox:checked'
-            ).length;
+            {% csrf_token %}
 
-            const total = checkboxes.length;
+            <div class="suggestion-list">
+
+                {% for suggestion in cleaning_suggestions %}
+
+                <label class="suggestion">
+
+                    <input
+                        type="checkbox"
+                        name="selected_actions"
+                        value="{{ suggestion.type }}"
+                        class="cleaning-checkbox"
+                    >
+
+                    <div class="suggestion-content">
+
+                        <div class="suggestion-title">
+                            {{ suggestion.title|default:suggestion.type }}
+                        </div>
+
+                        <div class="suggestion-description">
+                            {{ suggestion.description }}
+                        </div>
+
+                        <span class="badge">
+                            <i class="fas fa-tag"></i>
+                            {{ suggestion.type }}
+                        </span>
+
+                    </div>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
 
 
-            if (selectedCount) {
-                selectedCount.textContent = selected;
-            }
+            <!-- Selection Information -->
+
+            <div class="selection-info">
+
+                <i class="fas fa-check-circle"></i>
+
+                <span id="selectedCount">0</span>
+
+                cleaning actions selected.
+
+            </div>
 
 
-            if (continueBtn) {
-                continueBtn.disabled = selected === 0;
-            }
+            <!-- Footer -->
+
+            <div class="footer">
+
+                <a
+                    href="{% url 'dataset_list' %}"
+                    class="cancel-btn"
+                >
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="continueBtn"
+                    disabled
+                >
+                    Continue to Cleaning Preview
+                    <i class="fas fa-arrow-right btn-arrow"></i>
+                </button>
+
+            </div>
+
+        </form>
 
 
-            if (selectAllBtn) {
+        {% else %}
 
-                selectAllBtn.checked = (
-                    total > 0 && selected === total
-                );
+        <!-- Empty State -->
 
-                selectAllBtn.indeterminate = (
-                    selected > 0 && selected < total
-                );
+        <div class="empty-state">
 
-            }
+            <div class="empty-icon">
+                <i class="fas fa-check"></i>
+            </div>
 
+            <h3>Excellent! No Cleaning Suggestions</h3>
+
+            <p>
+                No detectable cleaning issues were found in this dataset.
+                Your dataset is ready for the next stage.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cleaningPage = document.getElementById("cleaning-page");
+
+    if (!cleaningPage) return;
+
+    const checkboxes = cleaningPage.querySelectorAll(
+        ".cleaning-checkbox"
+    );
+
+    const selectAllBtn = cleaningPage.querySelector("#selectAll");
+
+    const clearAllBtn = cleaningPage.querySelector("#clearAll");
+
+    const selectedCount = cleaningPage.querySelector("#selectedCount");
+
+    const continueBtn = cleaningPage.querySelector("#continueBtn");
+
+    const cleaningForm = cleaningPage.querySelector("#cleaningForm");
+
+
+    // Update selection information
+
+    function updateSelection() {
+
+        const selected = cleaningPage.querySelectorAll(
+            ".cleaning-checkbox:checked"
+        ).length;
+
+        const total = checkboxes.length;
+
+        if (selectedCount) {
+            selectedCount.textContent = selected;
         }
 
-
-        // Select All
+        if (continueBtn) {
+            continueBtn.disabled = selected === 0;
+        }
 
         if (selectAllBtn) {
 
-            selectAllBtn.addEventListener('change', function() {
+            selectAllBtn.checked = (
+                total > 0 && selected === total
+            );
 
-                checkboxes.forEach(function(checkbox) {
-
-                    checkbox.checked = selectAllBtn.checked;
-
-                });
-
-                updateSelection();
-
-            });
+            selectAllBtn.indeterminate = (
+                selected > 0 && selected < total
+            );
 
         }
 
+        checkboxes.forEach(function (checkbox) {
 
-        // Clear All
+            const suggestion = checkbox.closest(".suggestion");
 
-        if (clearAllBtn) {
-
-            clearAllBtn.addEventListener('click', function() {
-
-                checkboxes.forEach(function(checkbox) {
-
-                    checkbox.checked = false;
-
-                });
-
-                updateSelection();
-
-            });
-
-        }
-
-
-        // Individual checkbox changes
-
-        checkboxes.forEach(function(checkbox) {
-
-            checkbox.addEventListener('change', updateSelection);
+            if (suggestion) {
+                suggestion.classList.toggle(
+                    "selected",
+                    checkbox.checked
+                );
+            }
 
         });
 
+    }
 
-        // Initial update
 
-        updateSelection();
+    // Select All
 
-    </script>
+    if (selectAllBtn) {
 
-</body>
+        selectAllBtn.addEventListener("change", function () {
 
-</html>
+            checkboxes.forEach(function (checkbox) {
+                checkbox.checked = selectAllBtn.checked;
+            });
+
+            updateSelection();
+
+        });
+
+    }
+
+
+    // Clear All
+
+    if (clearAllBtn) {
+
+        clearAllBtn.addEventListener("click", function () {
+
+            checkboxes.forEach(function (checkbox) {
+                checkbox.checked = false;
+            });
+
+            updateSelection();
+
+        });
+
+    }
+
+
+    // Individual checkbox changes
+
+    checkboxes.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", updateSelection);
+
+    });
+
+
+    // Prevent duplicate form submission
+
+    if (cleaningForm) {
+
+        cleaningForm.addEventListener("submit", function (event) {
+
+            const selected = cleaningPage.querySelectorAll(
+                ".cleaning-checkbox:checked"
+            ).length;
+
+            if (selected === 0) {
+                event.preventDefault();
+                updateSelection();
+                return;
+            }
+
+            if (continueBtn) {
+
+                continueBtn.disabled = true;
+
+                continueBtn.innerHTML = `
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Processing...
+                `;
+
+            }
+
+        });
+
+    }
+
+
+    // Initial state
+
+    updateSelection();
+
+});
+</script>
+
+{% endblock %}
